@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Intelligence Layers · Training Center</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#37414A}a:hover{color:#121A20}
+.mono{font-family:"JetBrains Mono",monospace}
+.k{font:500 10.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.16em;color:#56606A;text-transform:uppercase}
+.live{animation:blink 2s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 14px;border-radius:3px;font:500 13px Inter,sans-serif}
+.btn:focus-visible,.cap:focus-visible,.lane:focus-visible{outline:2px solid #121A20;outline-offset:3px}
+.cap{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:6px 10px;border-radius:3px}
+.cap:hover{background:#EEF2F4}
+.lane{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:12px;width:100%;min-height:38px}
+.bar{height:100%;border-radius:2px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.tip{position:absolute;right:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#121A20;box-shadow:0 0 0 0 rgba(18,26,32,.35);animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(150,197,235,.9)}100%{box-shadow:0 0 0 12px rgba(150,197,235,0)}}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.6s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.bw{position:absolute;width:8px;height:8px}
+.chal{position:absolute;left:50%;top:86%;animation:rise 7s ease-in-out infinite}
+@keyframes rise{0%{transform:translate(-60px,0);opacity:0}15%{opacity:1}70%{transform:translate(-4px,-170px);opacity:1}85%{transform:translate(-4px,-178px);opacity:1}100%{transform:translate(-4px,-178px);opacity:0}}
+@keyframes bw0{0%{transform:translate(-16px,-21px)}16%{transform:translate(-2px,-45px)}33%{transform:translate(1px,-45px)}50%{transform:translate(-39px,-45px)}66%{transform:translate(-70px,-45px)}83%{transform:translate(-70px,-45px)}100%{transform:translate(-70px,-25px)}}@keyframes bw1{0%{transform:translate(7px,-26px)}16%{transform:translate(15px,-45px)}33%{transform:translate(-10px,-42px)}50%{transform:translate(-43px,-45px)}66%{transform:translate(-39px,-41px)}83%{transform:translate(-34px,-30px)}100%{transform:translate(-70px,-26px)}}@keyframes bw2{0%{transform:translate(19px,4px)}16%{transform:translate(30px,4px)}33%{transform:translate(33px,20px)}50%{transform:translate(30px,45px)}66%{transform:translate(17px,30px)}83%{transform:translate(-12px,45px)}100%{transform:translate(-49px,33px)}}@keyframes bw3{0%{transform:translate(-19px,29px)}16%{transform:translate(-53px,24px)}33%{transform:translate(-30px,3px)}50%{transform:translate(-31px,-25px)}66%{transform:translate(-16px,-9px)}83%{transform:translate(-10px,14px)}100%{transform:translate(-26px,25px)}}@keyframes bw4{0%{transform:translate(-4px,20px)}16%{transform:translate(36px,19px)}33%{transform:translate(51px,-8px)}50%{transform:translate(69px,1px)}66%{transform:translate(70px,21px)}83%{transform:translate(51px,14px)}100%{transform:translate(66px,-15px)}}@keyframes bw5{0%{transform:translate(-34px,-26px)}16%{transform:translate(-10px,-45px)}33%{transform:translate(-33px,-45px)}50%{transform:translate(0px,-45px)}66%{transform:translate(-4px,-42px)}83%{transform:translate(30px,-23px)}100%{transform:translate(63px,-36px)}}@keyframes bw6{0%{transform:translate(-11px,-16px)}16%{transform:translate(-48px,-37px)}33%{transform:translate(-34px,-45px)}50%{transform:translate(-4px,-45px)}66%{transform:translate(-24px,-45px)}83%{transform:translate(-21px,-38px)}100%{transform:translate(-37px,-45px)}}@keyframes bw7{0%{transform:translate(22px,-3px)}16%{transform:translate(55px,25px)}33%{transform:translate(70px,28px)}50%{transform:translate(61px,22px)}66%{transform:translate(59px,16px)}83%{transform:translate(31px,45px)}100%{transform:translate(26px,21px)}}@keyframes bw8{0%{transform:translate(6px,2px)}16%{transform:translate(46px,9px)}33%{transform:translate(8px,-9px)}50%{transform:translate(-3px,0px)}66%{transform:translate(38px,6px)}83%{transform:translate(35px,-17px)}100%{transform:translate(34px,11px)}}@keyframes bw9{0%{transform:translate(-32px,15px)}16%{transform:translate(-10px,14px)}33%{transform:translate(7px,15px)}50%{transform:translate(-20px,42px)}66%{transform:translate(-32px,45px)}83%{transform:translate(5px,45px)}100%{transform:translate(-13px,45px)}}@keyframes bw10{0%{transform:translate(2px,24px)}16%{transform:translate(-11px,8px)}33%{transform:translate(-8px,8px)}50%{transform:translate(5px,15px)}66%{transform:translate(31px,30px)}83%{transform:translate(3px,15px)}100%{transform:translate(-6px,33px)}}@keyframes bw11{0%{transform:translate(21px,29px)}16%{transform:translate(47px,28px)}33%{transform:translate(19px,34px)}50%{transform:translate(5px,45px)}66%{transform:translate(25px,36px)}83%{transform:translate(68px,11px)}100%{transform:translate(32px,9px)}}@keyframes bw12{0%{transform:translate(44px,7px)}16%{transform:translate(-1px,31px)}33%{transform:translate(-15px,40px)}50%{transform:translate(15px,17px)}66%{transform:translate(5px,30px)}83%{transform:translate(-22px,45px)}100%{transform:translate(-28px,45px)}}@keyframes bw13{0%{transform:translate(-9px,27px)}16%{transform:translate(11px,7px)}33%{transform:translate(-22px,-14px)}50%{transform:translate(14px,4px)}66%{transform:translate(-18px,24px)}83%{transform:translate(26px,33px)}100%{transform:translate(12px,36px)}}
+@media (max-width:1100px){.g3{grid-template-columns:minmax(0,1fr)!important}}
+@media (prefers-reduced-motion: reduce){.live,.tip,.bw,.chal,.draw{animation:none!important}.draw{stroke-dashoffset:0}.bar{transition:none}}
+</style>
+</helmet>
+<div style="min-height:100vh;box-sizing:border-box;background-color:#FAFBFC;background-image:radial-gradient(rgba(18,26,32,.13) 1px,transparent 1.2px);background-size:24px 24px;color:#121A20;font:400 14px/1.45 Inter,sans-serif;-webkit-font-smoothing:antialiased">
+
+<header style="display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;padding:16px 32px;border-bottom:1px solid #DCE2E6;background:rgba(255,255,255,.88)">
+<div style="display:flex;align-items:center;gap:10px">
+<svg width="26" height="24" viewBox="0 0 40 37" role="img" aria-label="Intelligence Layers"><path d="M20 16.5 L40 26.5 L20 36.5 L0 26.5 Z" fill="#EBB0D8"></path><path d="M20 11 L40 21 L20 31 L0 21 Z" fill="#C4B2E6"></path><path d="M20 5.5 L40 15.5 L20 25.5 L0 15.5 Z" fill="#96C5EB"></path><path d="M20 0 L40 10 L20 20 L0 10 Z" fill="#121A20"></path></svg>
+<span style="font:400 17px Inter,sans-serif;letter-spacing:-.01em">Intelligence Layers</span>
+</div>
+<span style="width:1px;height:20px;background:#B4BEC5"></span>
+<div style="display:flex;flex-direction:column"><span class="k">Training Center</span><span style="font:500 14px Inter,sans-serif">Valdor Group</span></div>
+<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #DCE2E6;border-radius:3px;background:#FFFFFF">
+<span class="live" style="width:7px;height:7px;border-radius:50%;background:#2E9E6A"></span>
+<span class="mono" style="font-size:12px">Training continuously</span>
+</div>
+<span class="mono" style="font-size:12px;color:#37414A;padding:6px 10px;border:1px solid #DCE2E6;border-radius:3px;background:#FFFFFF">Benchmarked only against Amazon Bedrock</span>
+<span class="k" style="margin-left:auto;padding:4px 8px;border:1px dashed #B4BEC5;border-radius:3px">Demo · sample data</span>
+</header>
+
+<div style="max-width:1480px;margin:0 auto;padding:20px 32px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+
+<section aria-label="This week" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px">
+<span class="k" style="color:#121A20">This week</span>
+<p style="margin:0;font:300 26px/1.25 Inter,sans-serif;letter-spacing:-.015em">{{weekline}}</p>
+</section>
+
+<div class="g3" style="display:grid;grid-template-columns:280px minmax(0,1fr) 360px;gap:20px;align-items:start">
+
+<nav aria-label="Ontology" style="background:rgba(255,255,255,.88);border:1px solid #DCE2E6;border-radius:3px;padding:16px 10px;display:flex;flex-direction:column;gap:14px">
+<div style="padding:0 10px;display:flex;flex-direction:column;gap:2px"><span class="k" style="color:#121A20">Ontology</span><span style="font-size:12.5px;color:#56606A">Benchmarks are business outcomes, not trivia.</span></div>
+<sc-for list="{{domains}}" as="d" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span class="k" style="padding:0 10px;display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;background:{{d.col}}"></span>{{d.name}}</span>
+<sc-for list="{{d.caps}}" as="c" hint-placeholder-count="2">
+<button class="cap" type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="background:{{c.bg}}">
+<span style="flex:1;font-size:13.5px;color:#121A20;text-align:left">{{c.name}}</span>
+<span class="mono" style="font-size:10.5px;color:{{c.stateCol}}">{{c.state}}</span>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</nav>
+
+<section aria-label="Head to head race" style="background:#FFFFFF;border:1px solid #121A20;border-radius:3px;box-shadow:6px 6px 0 0 {{capCol}};padding:20px;display:flex;flex-direction:column;gap:18px;min-width:0">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span class="k">{{capDomain}} · outcome benchmark</span>
+<span style="font:300 26px/1.15 Inter,sans-serif;letter-spacing:-.015em">{{capName}}</span>
+<span style="font-size:14px;color:#37414A">Our model <span class="mono" style="color:#121A20">{{capModel}}</span> against every Bedrock model, on Valdor's own cases.</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{lanes}}" as="l" hint-placeholder-count="7">
+<button class="lane" type="button" onClick="{{l.pick}}" aria-pressed="{{l.pressed}}" aria-label="{{l.aria}}">
+<span style="font:{{l.font}};color:#121A20;text-align:right;white-space:nowrap">{{l.name}}</span>
+<span style="position:relative;height:{{l.h}}px;background:#EEF2F4;border-radius:2px;box-shadow:{{l.ring}}">
+<span class="bar" style="position:absolute;left:0;top:0;width:{{l.w}}%;background:{{l.col}}"><sc-if value="{{l.ours}}" hint-placeholder-val="{{ false }}"><span class="tip"></span></sc-if>
+<sc-if value="{{l.lead}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="position:absolute;right:-30px;top:50%;margin-top:-8px"><path d="M3 1 V13 M3 2 H11 L9 5 L11 8 H3" fill="none" stroke="#121A20" stroke-width="1.4" stroke-linejoin="round"></path></svg></sc-if></span>
+</span>
+</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span class="k">Over time</span><span class="mono" style="font-size:11px;color:#56606A">Bedrock models stay flat on your task. Yours keeps learning.</span></div>
+<svg viewBox="0 0 640 150" preserveAspectRatio="none" role="img" aria-label="Our model rises over time while Bedrock models stay flat" style="width:100%;height:150px;display:block">
+<line x1="0" y1="149.5" x2="640" y2="149.5" stroke="#DCE2E6"></line>
+<path d="{{rivalPath}}" fill="none" stroke="#B4BEC5" stroke-width="1.5" stroke-dasharray="5 5"></path>
+<path d="{{bestPath}}" fill="none" stroke="#56606A" stroke-width="1.5"></path>
+<path class="draw" d="{{oursPath}}" fill="none" stroke="#121A20" stroke-width="2.5" stroke-linecap="round"></path>
+<circle cx="{{crossX}}" cy="{{crossY}}" r="5" fill="#FFF6DF" stroke="#121A20" stroke-width="1.5" style="display:{{crossDisp}}"></circle>
+</svg>
+<div class="mono" style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:11.5px;color:#37414A">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:2.5px;background:#121A20"></span>{{capModel}}</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:1.5px;background:#56606A"></span>best Bedrock · {{bestName}}</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:16px;border-top:1.5px dashed #B4BEC5"></span>{{rivalName}}</span>
+<span style="display:{{crossDisp}};align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:50%;background:#FFF6DF;border:1.5px solid #121A20"></span>the week we overtook it</span>
+</div>
+</div>
+</section>
+
+<aside style="display:flex;flex-direction:column;gap:20px">
+<section aria-label="Head to head" style="background:#FFFFFF;border:1px solid #DCE2E6;border-radius:3px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:column;gap:4px"><span class="k">Head to head</span><span style="font:300 21px/1.2 Inter,sans-serif">Valdor vs. {{rivalName}}</span><span style="font-size:12.5px;color:#56606A">Pick any lane to change the rival.</span></div>
+<sc-for list="{{h2h}}" as="r" hint-placeholder-count="7">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center">
+<span style="font-size:13px;color:#121A20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.name}}</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="position:relative;flex:1;height:6px;background:#EEF2F4;border-radius:2px"><span style="position:absolute;left:50%;top:-3px;width:1px;height:12px;background:#B4BEC5"></span><span style="position:absolute;top:0;height:6px;border-radius:2px;left:{{r.l}}%;width:{{r.w}}%;background:{{r.col}}"></span></span></span>
+</div>
+</sc-for>
+<div class="mono" style="display:flex;justify-content:space-between;font-size:10.5px;color:#56606A"><span>{{rivalName}} ahead</span><span>Valdor ahead</span></div>
+</section>
+<section aria-label="Where the edge comes from" style="background:#121A20;color:#F2F5F7;border-radius:3px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:column;gap:4px"><span class="k" style="color:#B7BDC1">Where the edge comes from</span><span style="font:300 19px/1.25 Inter,sans-serif">Not only weights. The whole software 3.0 layer is yours.</span></div>
+<div style="display:flex;height:12px;border-radius:2px;overflow:hidden;gap:2px"><span style="flex:{{eW}};background:#F2F5F7"></span><span style="flex:{{eS}};background:#96C5EB"></span><span style="flex:{{eP}};background:#C4B2E6"></span><span style="flex:{{eI}};background:#EBB0D8"></span></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font-size:12.5px">
+<span style="display:flex;gap:8px;align-items:center"><span style="width:8px;height:8px;background:#F2F5F7"></span>Trained weights</span>
+<span style="display:flex;gap:8px;align-items:center"><span style="width:8px;height:8px;background:#96C5EB"></span>Skills</span>
+<span style="display:flex;gap:8px;align-items:center"><span style="width:8px;height:8px;background:#C4B2E6"></span>Prompting</span>
+<span style="display:flex;gap:8px;align-items:center"><span style="width:8px;height:8px;background:#EBB0D8"></span>Inference settings</span>
+</div>
+</section>
+</aside>
+</div>
+
+<div class="g3" style="display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px">
+<section aria-label="Training floor" style="position:relative;min-height:300px;background:rgba(255,255,255,.88);border:1px solid #DCE2E6;border-radius:3px;overflow:hidden">
+<div style="position:absolute;left:18px;top:14px;display:flex;flex-direction:column;gap:2px;z-index:2"><span class="k" style="color:#121A20"><span class="live" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#2E9E6A;margin-right:8px"></span>Training floor</span><span style="font-size:12.5px;color:#56606A">Candidates explore all the time. Only the ones that beat the champion move up.</span></div>
+<div style="position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:10px;padding:8px 14px;background:#121A20;color:#F2F5F7;border-radius:3px;box-shadow:5px 5px 0 0 {{capCol}}"><span class="k" style="color:#B7BDC1">Champion</span><span class="mono" style="font-size:13px">{{capModel}}</span></div>
+<div style="position:absolute;left:0;right:0;top:112px;border-top:1px dashed #B4BEC5"></div>
+<span class="k" style="position:absolute;right:18px;top:118px">beat the champion to cross</span>
+<span class="bw" style="left:23%;top:48%;animation:bw0 13.4s ease-in-out infinite alternate"><span style="display:block;width:8px;height:8px;border-radius:50%;background:#96C5EB;box-shadow:0 0 0 3px rgba(255,255,255,.9)"></span><span class="mono" style="position:absolute;left:12px;top:-4px;font-size:10.5px;color:#56606A;white-space:nowrap">prompt v18</span></span><span class="bw" style="left:32%;top:57%;animation:bw1 9.7s ease-in-out infinite alternate"><span style="display:block;width:8px;height:8px;border-radius:50%;background:#C4B2E6;box-shadow:0 0 0 3px rgba(255,255,255,.9)"></span></span><span class="bw" style="left:71%;top:55%;animation:bw2 14.1s ease-in-out infinite alternate"><span style="display:block;width:8px;height:8px;border-radius:50%;background:#EBB0D8;box-shadow:0 0 0 3px rgba(255,255,255,.9)"></span><span class="mono" style="position:absolute;left:12px;top:-4px;font-size:10.5px;color:#56606A;white-space:nowrap">lora r16</span></span><span class="bw" style="left:84%;top:65%;animation:bw3 13.1s ease-in-out infinite alternate"><span style="display:block;width:8px;height:8px;border-radius:50%;background:#121A20;box-shadow:0 0 0 3px rgba(255,255,255,.9)"></span></span><span class="bw" style="left:67%;top:56%;animation:bw4 10.2s ease-in-out infinite alternate"><span style="display:block;width:8px;height:8px;border-radius:50%;background:#96C5EB;box-shadow:0 0 0 3px rgba(255,255,255,.9)"></span><span class="mono" style="position:absolute;left:12px;top:-4px;font-size:10.5px;color:#56606A;white-space:nowrap">prompt v19</span></span><span class="bw" style="left:61%;top:56%;animation:bw5 13.8s ease-in-out infinite alternate"><span style="display:block;width:8px;height:8px;border-radius:50%;background:#C4B2E6;box-shadow:0 0 0 3px rgba(255,255,255,.9)"></span></span><span class="bw" style="left:73%;top:73%;animation:bw6 13.6s ease-in-out infinite alternate"><span style="display:block;width:8px;height:8px;border-radius:50%;background:#EBB0D8;box-shadow:0 0 0 3px rgba(255,255,255,.9)"></span><span class="mono" style="position:absolute;left:12px;top:-4px;font-size:10.5px;color:#56606A;white-space:nowrap">distill v3</span></span><span class="bw" style="left:84%;top:37%;animation:bw7 9.7s ease-in-out infinite alternate"><span style="display:block;width:8px;height:8px;border-radius:50%;background:#121A20;box-shadow:0 0 0 3px rgba(255,255,255,.9)"></span></span><span class="bw" style="left:69%;top:64%;animation:bw8 11.2s ease-in-out infinite alternate"><span style="display:block;width:8px;height:8px;border-radius:50%;background:#96C5EB;box-shadow:0 0 0 3px rgba(255,255,255,.9)"></span><span class="mono" style="position:absolute;left:12px;top:-4px;font-size:10.5px;color:#56606A;white-space:nowrap">top-p 0.8</span></span><span class="bw" style="left:19%;top:78%;animation:bw9 14.9s ease-in-out infinite alternate"><span style="display:block;width:8px;height:8px;border-radius:50%;background:#C4B2E6;box-shadow:0 0 0 3px rgba(255,255,255,.9)"></span></span><span class="bw" style="left:33%;top:67%;animation:bw10 12.4s ease-in-out infinite alternate"><span style="display:block;width:8px;height:8px;border-radius:50%;background:#EBB0D8;box-shadow:0 0 0 3px rgba(255,255,255,.9)"></span><span class="mono" style="position:absolute;left:12px;top:-4px;font-size:10.5px;color:#56606A;white-space:nowrap">lora r32</span></span><span class="bw" style="left:51%;top:47%;animation:bw11 12.4s ease-in-out infinite alternate"><span style="display:block;width:8px;height:8px;border-radius:50%;background:#121A20;box-shadow:0 0 0 3px rgba(255,255,255,.9)"></span></span><span class="bw" style="left:19%;top:80%;animation:bw12 11.8s ease-in-out infinite alternate"><span style="display:block;width:8px;height:8px;border-radius:50%;background:#96C5EB;box-shadow:0 0 0 3px rgba(255,255,255,.9)"></span><span class="mono" style="position:absolute;left:12px;top:-4px;font-size:10.5px;color:#56606A;white-space:nowrap">reranker</span></span><span class="bw" style="left:24%;top:35%;animation:bw13 9.1s ease-in-out infinite alternate"><span style="display:block;width:8px;height:8px;border-radius:50%;background:#C4B2E6;box-shadow:0 0 0 3px rgba(255,255,255,.9)"></span></span><span class="chal"><span style="display:block;width:10px;height:10px;border-radius:50%;background:#121A20;box-shadow:0 0 0 4px #FFF6DF"></span><span class="mono" style="position:absolute;left:14px;top:-3px;font-size:10.5px;color:#121A20;white-space:nowrap">challenger</span></span>
+</section>
+
+<section aria-label="Your decisions" style="background:#FFFFFF;border:1px solid #121A20;border-radius:3px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:column;gap:4px"><span class="k">Your decisions</span><span style="font:300 19px/1.25 Inter,sans-serif">Ready to promote</span></div>
+<sc-for list="{{promos}}" as="p" hint-placeholder-count="2">
+<div style="display:flex;flex-direction:column;gap:8px;padding:10px 0;border-top:1px solid #EEF2F4">
+<span style="font-size:13.5px"><span class="mono">{{p.cand}}</span> beat <span class="mono">{{p.champ}}</span></span>
+<span style="font-size:12.5px;color:#56606A">{{p.why}}</span>
+<div style="display:flex;gap:8px"><button class="btn" type="button" onClick="{{p.ok}}" style="background:{{p.okBg}};color:{{p.okFg}}">{{p.okLabel}}</button><button class="btn" type="button" onClick="{{p.hold}}" style="border:1px solid #B4BEC5;color:#121A20">{{p.holdLabel}}</button></div>
+</div>
+</sc-for>
+<div style="display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid #DCE2E6">
+<span class="k" style="color:#121A20">Learn next</span>
+<span style="font-size:12.5px;color:#56606A">Where people correct the AI most. Every correction is a lesson.</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{next}}" as="n" hint-placeholder-count="4">
+<button class="btn" type="button" onClick="{{n.pick}}" aria-pressed="{{n.pressed}}" style="min-height:32px;padding:0 10px;font-weight:400;font-size:12.5px;border:1px solid {{n.border}};background:{{n.bg}};color:{{n.fg}}">{{n.label}}</button>
+</sc-for>
+</div>
+</div>
+</section>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1440}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.rivals = ['Claude', 'Llama', 'Mistral', 'Nova', 'Qwen', 'DeepSeek'];
+    this.domains = [
+      { name: 'Medical', col: '#96C5EB', caps: [
+        { id: 'triage', name: 'Triage level from the call', model: 'triage-es v4', ours: 0.91, r: [0.78, 0.66, 0.61, 0.69, 0.74, 0.72], start: 0.58, edge: [3, 3, 2, 1] },
+        { id: 'audit', name: 'Claim audited against policy', model: 'audit-coder v4', ours: 0.88, r: [0.81, 0.68, 0.63, 0.7, 0.76, 0.74], start: 0.6, edge: [4, 2, 2, 1] },
+        { id: 'coding', name: 'Clinical coding', model: 'med-code v2', ours: 0.76, r: [0.8, 0.64, 0.6, 0.66, 0.71, 0.73], start: 0.5, edge: [2, 3, 2, 1] }
+      ] },
+      { name: 'Language · Spanish', col: '#C4B2E6', caps: [
+        { id: 'contracts', name: 'Contracts read in rioplatense Spanish', model: 'doc-parse-es v5', ours: 0.93, r: [0.84, 0.7, 0.72, 0.74, 0.78, 0.75], start: 0.62, edge: [3, 2, 3, 1] },
+        { id: 'calls', name: 'Calls turned into structured data', model: 'voice-es v3', ours: 0.86, r: [0.79, 0.63, 0.66, 0.71, 0.82, 0.77], start: 0.55, edge: [2, 2, 3, 2] }
+      ] },
+      { name: 'Finance', col: '#EBB0D8', caps: [
+        { id: 'credit', name: 'Credit decision with rationale', model: 'credit-risk v2', ours: 0.84, r: [0.83, 0.67, 0.64, 0.72, 0.78, 0.8], start: 0.57, edge: [2, 3, 3, 1] },
+        { id: 'invoice', name: 'Invoice posted without keying', model: 'invoice-extract v3', ours: 0.95, r: [0.86, 0.74, 0.7, 0.8, 0.83, 0.81], start: 0.7, edge: [3, 3, 1, 2] }
+      ] }
+    ];
+    this.state = { cap: 'triage', rival: 4, promos: { a: 'open', b: 'open' }, next: { 0: true } };
+  }
+  find(id) { for (const d of this.domains) for (const c of d.caps) if (c.id === id) return { d, c }; return null; }
+  path(vals, lo, hi) {
+    return 'M' + vals.map((v, i) => Math.round(i * 640 / (vals.length - 1)) + ' ' + this.y(v, lo, hi)).join(' L ');
+  }
+  y(v, lo, hi) { return Math.round(140 - (v - lo) / (hi - lo) * 128); }
+  renderVals() {
+    const { d, c } = this.find(this.state.cap);
+    const rival = this.state.rival;
+    const best = Math.max(...c.r), bestI = c.r.indexOf(best);
+    const lanesRaw = [{ name: 'Valdor', v: c.ours, ours: true }].concat(this.rivals.map((n, i) => ({ name: n, v: c.r[i], i })));
+    const top = Math.max(...lanesRaw.map((l) => l.v));
+    const lanes = lanesRaw.map((l) => ({
+      name: l.name, ours: !!l.ours, lead: l.v === top,
+      w: Math.round((l.v - 0.35) / 0.65 * 92), h: l.ours ? 16 : 10,
+      col: l.ours ? '#121A20' : (l.i === rival ? '#56606A' : '#B4BEC5'),
+      font: l.ours ? '500 13.5px Inter,sans-serif' : '400 13px Inter,sans-serif',
+      ring: (!l.ours && l.i === rival) ? '0 0 0 1.5px #121A20' : 'none',
+      pressed: l.i === rival ? 'true' : 'false',
+      aria: l.ours ? 'Valdor model' : 'Compare head to head with ' + l.name,
+      pick: () => { if (!l.ours) this.setState({ rival: l.i }); }
+    }));
+    const n = 12, ours = [];
+    for (let i = 0; i < n; i++) { const t = i / (n - 1); ours.push(c.start + (c.ours - c.start) * (1 - Math.pow(1 - t, 1.6)) + Math.sin(i * 1.7) * 0.008); }
+    ours[n - 1] = c.ours;
+    const flat = (v) => Array.from({ length: n }, (_, i) => v + Math.sin(i * 2.3 + v * 9) * 0.006);
+    let cross = -1;
+    for (let i = 1; i < n; i++) if (ours[i - 1] < best && ours[i] >= best) { cross = i; break; }
+    const domainsV = this.domains.map((dd) => ({ name: dd.name, col: dd.col, caps: dd.caps.map((cc) => {
+      const b = Math.max(...cc.r); const lead = cc.ours > b;
+      return { name: cc.name, pressed: cc.id === c.id ? 'true' : 'false', bg: cc.id === c.id ? '#EAF0F2' : 'transparent', state: lead ? 'leads' : 'closing in', stateCol: lead ? '#2E7D57' : '#56606A', pick: () => this.setState({ cap: cc.id }) };
+    }) }));
+    const h2h = [];
+    this.domains.forEach((dd) => dd.caps.forEach((cc) => {
+      const diff = Math.max(-0.2, Math.min(0.2, cc.ours - cc.r[rival]));
+      const w = Math.abs(diff) / 0.2 * 50;
+      h2h.push({ name: cc.name, l: diff >= 0 ? 50 : 50 - w, w: Math.max(2, w), col: diff >= 0 ? '#121A20' : '#B4BEC5' });
+    }));
+    const p = this.state.promos;
+    const promo = (key, cand, champ, why) => ({ cand, champ, why,
+      okLabel: p[key] === 'done' ? 'Promoted ✓' : 'Promote', okBg: p[key] === 'done' ? '#2E7D57' : '#121A20', okFg: '#F2F5F7',
+      holdLabel: p[key] === 'held' ? 'Held' : 'Hold', ok: () => this.setState({ promos: { ...p, [key]: 'done' } }), hold: () => this.setState({ promos: { ...p, [key]: 'held' } }) });
+    const nextLabels = ['Pediatric triage calls', 'Claims with missing authorization', 'Handwritten invoices', 'Credit files without payroll'];
+    const lead = c.ours > best;
+    const lo = Math.min(c.start, c.r[rival]) - 0.04, hi = c.ours + 0.03;
+    return {
+      weekline: lead ? 'Valdor\'s ' + c.model + ' leads every Bedrock model on ' + c.name.toLowerCase() + '.' : c.model + ' is closing in on ' + this.rivals[bestI] + ' on ' + c.name.toLowerCase() + '.',
+      domains: domainsV, lanes, h2h,
+      capName: c.name, capDomain: d.name, capModel: c.model, capCol: d.col,
+      rivalName: this.rivals[rival], bestName: this.rivals[bestI],
+      oursPath: this.path(ours, lo, hi), bestPath: this.path(flat(best), lo, hi), rivalPath: this.path(flat(c.r[rival]), lo, hi),
+      crossX: cross < 0 ? 0 : Math.round(cross * 640 / (n - 1)), crossY: this.y(best, lo, hi), crossDisp: cross < 0 ? 'none' : 'flex',
+      eW: c.edge[0], eS: c.edge[1], eP: c.edge[2], eI: c.edge[3],
+      promos: [
+        promo('a', 'triage-es v5', 'triage-es v4', 'Better on pediatric calls. No regressions on the other outcomes.'),
+        promo('b', 'skill · policy lookup', 'audit-coder v4', 'Same weights, new skill. Fewer claims sent to people.')
+      ],
+      next: nextLabels.map((label, i) => {
+        const on = !!this.state.next[i];
+        return { label: (on ? '● ' : '') + label, pressed: on ? 'true' : 'false', border: on ? '#121A20' : '#DCE2E6', bg: on ? '#121A20' : '#FFFFFF', fg: on ? '#F2F5F7' : '#37414A', pick: () => this.setState({ next: { ...this.state.next, [i]: !on } }) };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
