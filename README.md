@@ -4,7 +4,8 @@ Página de Intelligence Layers (by SURUS): el pipeline hacia /triage como ejempl
 
 ## Contenido
 
-- `design/Main.dc.html`: fuente del artboard de Claude Design (formato `.dc.html`). Se abre y se edita desde el canvas de diseño. No corre solo en un navegador, porque necesita el runtime del canvas.
+- `design/Main.dc.html`: la puerta de entrada (fuente del artboard de Claude Design, formato `.dc.html`).
+- `design/Platform.dc.html`: la plataforma por dentro, una consola demo de una empresa ficticia (Valdor Group) operando sobre su Layer. Se abre y se edita desde el canvas de diseño. No corre solo en un navegador, porque necesita el runtime del canvas.
 - Diseño en vivo: https://claude.ai/artifact/LTEENyDoWYcYfYgU4mJhSG
 
 ## Estado

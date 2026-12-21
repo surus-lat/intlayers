@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Intelligence Layers · inside the platform</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#37414A}a:hover{color:#121A20}
+.mono{font-family:"JetBrains Mono",monospace}
+.k{font:500 10.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.16em;color:#56606A;text-transform:uppercase}
+.spin{animation:spin 90s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.pt{position:absolute;top:-2.5px;left:0;width:5px;height:5px;border-radius:50%;animation:inflow 2.8s linear infinite}
+@keyframes inflow{0%{transform:translateX(var(--L));opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateX(0);opacity:0}}
+.live{animation:blink 2s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}
+.st{all:unset;box-sizing:border-box;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.st:hover{transform:translateY(-2px)}.st:focus-visible,.btn:focus-visible{outline:2px solid #121A20;outline-offset:3px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:3px;font:500 13.5px Inter,sans-serif}
+.row-in{animation:rowin .5s ease-out}@keyframes rowin{from{background:#FFF6DF}to{background:transparent}}
+@media (max-width:1020px){.g{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:760px){.mapc{transform:scale(.56)}.mapsec{min-height:420px!important}.mapc{top:250px!important}}
+@media (prefers-reduced-motion: reduce){.spin,.pt,.live,.row-in{animation:none}.pt{display:none}}
+</style>
+</helmet>
+<div style="min-height:100vh;box-sizing:border-box;background-color:#FAFBFC;background-image:radial-gradient(rgba(18,26,32,.13) 1px,transparent 1.2px);background-size:24px 24px;color:#121A20;font:400 14px/1.45 Inter,sans-serif;-webkit-font-smoothing:antialiased">
+
+<header style="display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;padding:16px 32px;border-bottom:1px solid #DCE2E6;background:rgba(255,255,255,.88)">
+<div style="display:flex;align-items:center;gap:10px">
+<svg width="26" height="24" viewBox="0 0 40 37" role="img" aria-label="Intelligence Layers"><path d="M20 16.5 L40 26.5 L20 36.5 L0 26.5 Z" fill="#EBB0D8"></path><path d="M20 11 L40 21 L20 31 L0 21 Z" fill="#C4B2E6"></path><path d="M20 5.5 L40 15.5 L20 25.5 L0 15.5 Z" fill="#96C5EB"></path><path d="M20 0 L40 10 L20 20 L0 10 Z" fill="#121A20"></path></svg>
+<span style="font:400 17px Inter,sans-serif;letter-spacing:-.01em">Intelligence Layers</span>
+</div>
+<span style="width:1px;height:20px;background:#B4BEC5"></span>
+<div style="display:flex;flex-direction:column">
+<span class="k">Company</span>
+<span style="font:500 14px Inter,sans-serif">Valdor Group</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #DCE2E6;border-radius:3px;background:#FFFFFF">
+<span class="live" style="width:7px;height:7px;border-radius:50%;background:#2E9E6A"></span>
+<span class="mono" style="font-size:12px;color:#121A20">Layer online · {{stationCount}} Stations</span>
+</div>
+<span class="k" style="padding:4px 8px;border:1px dashed #B4BEC5;border-radius:3px">Demo · sample data</span>
+<button class="btn" type="button" onClick="{{openBuilder}}" style="margin-left:auto;background:#121A20;color:#F2F5F7">+ Design a Station</button>
+</header>
+
+<main class="g" style="display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:20px 32px 32px;max-width:1480px;margin:0 auto;box-sizing:border-box">
+
+<section class="mapsec" aria-label="The Layer" style="position:relative;min-height:720px;background:rgba(255,255,255,.72);border:1px solid #DCE2E6;border-radius:3px;overflow:hidden">
+<div style="position:absolute;left:20px;top:16px;display:flex;flex-direction:column;gap:4px;z-index:3">
+<span class="k">The Layer</span>
+<span style="font:300 22px/1.15 Inter,sans-serif;letter-spacing:-.01em">One owned layer. Every Station plugs in.</span>
+</div>
+<div style="position:absolute;right:20px;top:18px;z-index:3;text-align:right">
+<span class="k">Experience in, intelligence out</span>
+</div>
+
+<div class="mapc" style="position:absolute;left:50%;top:372px;width:0;height:0">
+<div class="spin" style="position:absolute;left:-158px;top:-158px;width:316px;height:316px;border-radius:50%;border:1px dashed #96C5EB"></div>
+<div style="position:absolute;left:-128px;top:-128px;width:256px;height:256px;border-radius:50%;border:1px solid #DCE2E6;background:rgba(255,255,255,.7)"></div>
+<sc-for list="{{links}}" as="l" hint-placeholder-count="4">
+<div style="position:absolute;left:0;top:0;width:{{l.len}}px;height:1px;background:linear-gradient(90deg,{{l.col}},rgba(180,190,197,.5));transform-origin:0 50%;transform:rotate({{l.deg}}deg) translateX(104px);--L:{{l.len}}px">
+<span class="pt" style="background:{{l.dot}};animation-delay:{{l.d1}}s"></span>
+<span class="pt" style="background:{{l.dot}};animation-delay:{{l.d2}}s"></span>
+</div>
+</sc-for>
+<div style="position:absolute;left:-104px;top:-104px;width:208px;height:208px;border-radius:50%;background:#121A20;box-shadow:0 0 0 6px #FFFFFF,0 0 0 7px #121A20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center">
+<span class="mono" style="font-size:10px;letter-spacing:.18em;color:#B7BDC1">VALDOR · OWNED</span>
+<span style="font:300 19px/1.15 Inter,sans-serif;color:#F2F5F7">Intelligence<br>Layer</span>
+<span class="mono" style="font-size:11px;color:#96C5EB;margin-top:4px">{{casesK}} cases learned</span>
+</div>
+<span class="mono" style="position:absolute;left:-30px;top:-150px;font-size:10.5px;letter-spacing:.14em;color:#121A20;background:#FAFBFC;padding:1px 4px"><span style="display:inline-block;width:7px;height:7px;background:#96C5EB;margin-right:5px"></span>SYSTEMS</span>
+<span class="mono" style="position:absolute;left:136px;top:-8px;font-size:10.5px;letter-spacing:.14em;color:#121A20;background:#FAFBFC;padding:1px 4px"><span style="display:inline-block;width:7px;height:7px;background:#C4B2E6;margin-right:5px"></span>DATA</span>
+<span class="mono" style="position:absolute;left:-26px;top:136px;font-size:10.5px;letter-spacing:.14em;color:#121A20;background:#FAFBFC;padding:1px 4px"><span style="display:inline-block;width:7px;height:7px;background:#EBB0D8;margin-right:5px"></span>MODELS</span>
+<span class="mono" style="position:absolute;left:-196px;top:-8px;font-size:10.5px;letter-spacing:.14em;color:#121A20;background:#FAFBFC;padding:1px 4px"><span style="display:inline-block;width:7px;height:7px;background:#121A20;margin-right:5px"></span>PEOPLE</span>
+<sc-for list="{{stations}}" as="s" hint-placeholder-count="4">
+<button class="st" type="button" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="position:absolute;left:{{s.x}}px;top:{{s.y}}px;width:184px;padding:10px 12px;background:#FFFFFF;border:1px solid {{s.border}};border-radius:3px;box-shadow:{{s.shadow}};display:flex;flex-direction:column;gap:4px;text-align:left">
+<span style="display:flex;align-items:center;justify-content:space-between"><span class="k" style="color:#121A20">Station</span><span class="mono" style="font-size:10.5px;color:#2E7D57">{{s.status}}</span></span>
+<span style="font:500 14px/1.2 Inter,sans-serif;color:#121A20">{{s.name}}</span>
+<span class="mono" style="font-size:11px;color:#56606A">{{s.today}} cases today</span>
+</button>
+</sc-for>
+</div>
+
+<sc-if value="{{builderOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Design a Station" style="position:absolute;inset:0;z-index:5;background:rgba(250,251,252,.94);display:flex;align-items:center;justify-content:center;padding:24px">
+<div style="width:100%;max-width:520px;background:#FFFFFF;border:1px solid #121A20;border-radius:3px;box-shadow:6px 6px 0 0 #96C5EB;padding:24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span class="k">Design a Station</span>
+<span style="font:300 22px/1.2 Inter,sans-serif">Start from the outcome, not the workflow.</span>
+</div>
+<button class="btn" type="button" onClick="{{closeBuilder}}" aria-label="Close" style="min-height:36px;width:36px;padding:0;border:1px solid #B4BEC5">✕</button>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<label for="oc" class="k" style="color:#121A20">01 · Outcome</label>
+<input id="oc" type="text" value="{{outcome}}" onChange="{{onOutcome}}" placeholder="What result should this produce?" style="height:40px;padding:0 12px;border:1px solid #B4BEC5;border-radius:3px;font:400 14px Inter,sans-serif;color:#121A20">
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{presets}}" as="p" hint-placeholder-count="3">
+<button class="btn" type="button" onClick="{{p.pick}}" style="min-height:30px;padding:0 10px;border:1px solid #DCE2E6;font-size:12.5px;font-weight:400;color:#37414A">{{p.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<label for="ai" class="k" style="color:#121A20">02 · Who does the work</label>
+<div style="display:flex;height:10px;border-radius:2px;overflow:hidden"><span style="width:{{bAi}}%;background:#96C5EB"></span><span style="width:{{bSw}}%;background:#C4B2E6"></span><span style="width:{{bPe}}%;background:#121A20"></span></div>
+<div class="mono" style="display:flex;justify-content:space-between;font-size:11.5px;color:#37414A"><span>AI {{bAi}}%</span><span>software {{bSw}}%</span><span>people {{bPe}}%</span></div>
+<input id="ai" type="range" min="10" max="80" step="1" value="{{bAi}}" onChange="{{onAi}}" style="width:100%;accent-color:#121A20" aria-label="AI share">
+<input type="range" min="5" max="60" step="1" value="{{bPe}}" onChange="{{onPe}}" style="width:100%;accent-color:#121A20" aria-label="People share">
+<span style="font-size:12.5px;color:#56606A">The split is a design decision. No points for using more AI.</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="k" style="color:#121A20">03 · Plugs into the Layer</span>
+<span style="font-size:13px;color:#37414A">Systems, data, models and people already connected. Nothing rebuilt.</span>
+</div>
+<button class="btn" type="button" onClick="{{deploy}}" style="background:#121A20;color:#F2F5F7;min-height:44px">Deploy Station →</button>
+</div>
+</div>
+</sc-if>
+</section>
+
+<section aria-label="Selected Station" style="background:#FFFFFF;border:1px solid #121A20;border-radius:3px;box-shadow:6px 6px 0 0 {{selCol}};padding:20px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span class="k">Station · {{selStatus}}</span>
+<span style="font:300 26px/1.15 Inter,sans-serif;letter-spacing:-.015em">{{selName}}</span>
+<span style="font-size:14px;color:#37414A">{{selOutcome}}</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#DCE2E6;border:1px solid #DCE2E6;border-radius:3px;overflow:hidden">
+<div style="background:#FFFFFF;padding:12px"><span class="k">Cases today</span><div class="mono" style="font-size:22px;margin-top:4px">{{selToday}}</div></div>
+<div style="background:#FFFFFF;padding:12px"><span class="k">Median time</span><div class="mono" style="font-size:22px;margin-top:4px">{{selTime}}</div></div>
+<div style="background:#FFFFFF;padding:12px"><span class="k">Resolved end-to-end</span><div class="mono" style="font-size:22px;margin-top:4px">{{selAuto}}</div></div>
+<div style="background:#FFFFFF;padding:12px"><span class="k">Quality vs. audit</span><div class="mono" style="font-size:22px;margin-top:4px">{{selAcc}}</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="k">Who does the work</span>
+<div style="display:flex;height:10px;border-radius:2px;overflow:hidden"><span style="width:{{selAi}}%;background:#96C5EB"></span><span style="width:{{selSw}}%;background:#C4B2E6"></span><span style="width:{{selPe}}%;background:#121A20"></span></div>
+<div class="mono" style="display:flex;justify-content:space-between;font-size:11.5px;color:#37414A"><span>AI {{selAi}}%</span><span>software {{selSw}}%</span><span>people {{selPe}}%</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="k">Quality, last 8 weeks</span><span class="mono" style="font-size:11.5px;color:#2E7D57">{{selDelta}}</span></div>
+<svg viewBox="0 0 320 72" preserveAspectRatio="none" role="img" aria-label="Quality trend over eight weeks" style="width:100%;height:72px;display:block">
+<line x1="0" y1="71.5" x2="320" y2="71.5" stroke="#DCE2E6"></line>
+<path d="{{selArea}}" fill="{{selColSoft}}"></path>
+<path d="{{selLine}}" fill="none" stroke="#121A20" stroke-width="1.5"></path>
+</svg>
+</div>
+<div style="margin-top:auto;padding:12px;background:#EAF0F2;border-radius:3px;display:flex;flex-direction:column;gap:2px">
+<span class="k" style="color:#121A20">Back to the Layer</span>
+<span style="font-size:13.5px;color:#37414A">Every case, correction and human decision here becomes Valdor's own training data.</span>
+</div>
+</section>
+
+<section aria-label="Live operation" style="background:rgba(255,255,255,.88);border:1px solid #DCE2E6;border-radius:3px;padding:16px 20px;display:flex;flex-direction:column;gap:10px;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="k" style="color:#121A20"><span class="live" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#2E9E6A;margin-right:8px"></span>Live operation</span><span class="mono" style="font-size:11.5px;color:#56606A">{{totalToday}} cases today</span></div>
+<div style="overflow-x:auto">
+<div style="min-width:560px;display:flex;flex-direction:column">
+<div class="k" style="display:grid;grid-template-columns:72px 170px 1fr 120px;gap:12px;padding:6px 0;border-bottom:1px solid #DCE2E6"><span>Time</span><span>Station</span><span>Case</span><span>Resolved by</span></div>
+<sc-for list="{{feed}}" as="f" hint-placeholder-count="6">
+<div class="{{f.cls}}" style="display:grid;grid-template-columns:72px 170px 1fr 120px;gap:12px;padding:8px 0;border-bottom:1px solid #EEF2F4;align-items:center">
+<span class="mono" style="font-size:12px;color:#56606A">{{f.t}}</span>
+<span style="font-size:13px;display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;background:{{f.col}};flex:none"></span>{{f.st}}</span>
+<span style="font-size:13px;color:#37414A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{f.what}}</span>
+<span class="mono" style="font-size:11.5px;color:{{f.byCol}}">{{f.by}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-label="Proprietary intelligence" style="background:#121A20;color:#F2F5F7;border-radius:3px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span class="k" style="color:#B7BDC1">Proprietary intelligence</span>
+<span style="font:300 20px/1.2 Inter,sans-serif">What Valdor knows that no competitor can buy.</span>
+</div>
+<div><div class="mono" style="font-size:30px;letter-spacing:-.02em">{{casesK}}</div><span class="k" style="color:#B7BDC1">cases learned from operations</span></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<div><div class="mono" style="font-size:22px">{{evals}}</div><span class="k" style="color:#B7BDC1">evals</span></div>
+<div><div class="mono" style="font-size:22px">{{bench}}</div><span class="k" style="color:#B7BDC1">benchmarks</span></div>
+</div>
+<div style="display:flex;flex-direction:column;border-top:1px solid #2C3740">
+<sc-for list="{{models}}" as="m" hint-placeholder-count="4">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #2C3740">
+<span style="display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;background:{{m.col}}"></span><span class="mono" style="font-size:12.5px">{{m.name}}</span></span>
+<span class="mono" style="font-size:11.5px;color:#B7BDC1">{{m.ver}} · {{m.vs}}</span>
+</div>
+</sc-for>
+</div>
+<span class="mono" style="font-size:11.5px;color:#96C5EB">Owned by Valdor · 100% · runs on its infrastructure</span>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.base = [
+      { name: 'Medical Audit', outcome: 'Every claim audited against policy before payment.', col: '#96C5EB', soft: 'rgba(150,197,235,.35)', today: 1284, time: '3.8 min', auto: 71, acc: [93.1, 93.8, 94.6, 95.0, 95.9, 96.4, 96.9, 97.4], ai: 62, sw: 23, what: ['Claim C-%d checked against policy', 'Claim C-%d flagged: missing authorization'] },
+      { name: 'Credit Assessment', outcome: 'A credit decision in minutes, with the reasoning attached.', col: '#C4B2E6', soft: 'rgba(196,178,230,.35)', today: 612, time: '6.1 min', auto: 64, acc: [91.2, 92.0, 92.9, 93.5, 94.1, 94.8, 95.3, 95.9], ai: 48, sw: 34, what: ['Application A-%d scored, rationale attached', 'Application A-%d sent to analyst'] },
+      { name: 'Invoice Processing', outcome: 'Invoices posted to the ERP without manual keying.', col: '#EBB0D8', soft: 'rgba(235,176,216,.35)', today: 4210, time: '41 s', auto: 92, acc: [97.0, 97.4, 97.9, 98.2, 98.4, 98.7, 98.9, 99.1], ai: 55, sw: 40, what: ['Invoice INV-%d posted to ERP', 'Invoice INV-%d matched to PO'] },
+      { name: 'Document Intelligence', outcome: 'Any document turned into structured, searchable data.', col: '#121A20', soft: 'rgba(18,26,32,.12)', today: 9870, time: '12 s', auto: 88, acc: [95.2, 95.8, 96.3, 96.9, 97.2, 97.6, 97.9, 98.2], ai: 70, sw: 25, what: ['Contract DOC-%d extracted to 41 fields', 'Report DOC-%d indexed and linked'] }
+    ];
+    this.presets = ['Supplier contracts reviewed in one day', 'Every claim paid within 48 hours', 'Customer churn flagged before it happens'];
+    const feed = [];
+    for (let i = 0; i < 6; i++) feed.push(this.makeEvent(i % 4, i * 3 + 1));
+    this.state = { sel: 0, builder: false, outcome: '', bAi: 55, bPe: 15, extra: [], counts: this.base.map((s) => s.today), learned: 1284000, feed, tick: 0 };
+    this.reduce = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this.onReduce = () => this.syncTimer();
+  }
+  makeEvent(i, ago, all) {
+    const list = all || this.base;
+    const s = list[i];
+    const id = 20000 + Math.floor(Math.random() * 79999);
+    const tpl = s.what[Math.random() < 0.8 ? 0 : 1];
+    const human = tpl.indexOf('analyst') >= 0 || tpl.indexOf('flagged') >= 0 || Math.random() > s.auto / 100;
+    const d = new Date(Date.now() - (ago || 0) * 4000);
+    const t = [d.getHours(), d.getMinutes(), d.getSeconds()].map((n) => String(n).padStart(2, '0')).join(':');
+    return { key: id + '-' + Math.random(), t, st: s.name, col: s.col, what: tpl.replace('%d', id), by: human ? 'AI + human' : 'end-to-end', byCol: human ? '#121A20' : '#2E7D57', cls: '' };
+  }
+  componentDidMount() { this.syncTimer(); if (this.reduce && this.reduce.addEventListener) this.reduce.addEventListener('change', this.onReduce); }
+  componentWillUnmount() { clearInterval(this.timer); if (this.reduce && this.reduce.removeEventListener) this.reduce.removeEventListener('change', this.onReduce); }
+  syncTimer() {
+    clearInterval(this.timer); this.timer = null;
+    if (this.reduce && this.reduce.matches) return;
+    this.timer = setInterval(() => this.step(), 1700);
+  }
+  all() { return this.base.concat(this.state.extra); }
+  step() {
+    const all = this.all();
+    const weights = all.map((s) => Math.sqrt(s.today));
+    let r = Math.random() * weights.reduce((a, b) => a + b, 0), i = 0;
+    while (r > weights[i] && i < weights.length - 1) { r -= weights[i]; i++; }
+    const ev = this.makeEvent(i, 0, all); ev.cls = 'row-in';
+    const counts = this.state.counts.slice(); counts[i] = (counts[i] || 0) + 1 + Math.floor(Math.random() * 3);
+    this.setState({ feed: [ev].concat(this.state.feed.map((f) => ({ ...f, cls: '' }))).slice(0, 6), counts, learned: this.state.learned + 1 + Math.floor(Math.random() * 4) });
+  }
+  spark(acc) {
+    const min = Math.min(...acc) - 0.6, max = Math.max(...acc) + 0.3;
+    const pts = acc.map((v, i) => [Math.round(i * (320 / (acc.length - 1)) * 10) / 10, Math.round((70 - ((v - min) / (max - min)) * 62) * 10) / 10]);
+    const line = 'M' + pts.map((p) => p.join(' ')).join(' L ');
+    return { line, area: line + ' L 320 72 L 0 72 Z' };
+  }
+  renderVals() {
+    const all = this.all();
+    const n = all.length;
+    const sel = Math.min(this.state.sel, n - 1);
+    const s = all[sel];
+    const fmt = (v) => v.toLocaleString('en-US');
+    const R = 262;
+    const stations = all.map((st, i) => {
+      const a = n === 4 ? (-135 + i * 90) : (-90 + i * 360 / n);
+      const rad = a * Math.PI / 180;
+      return {
+        name: st.name, today: fmt(this.state.counts[i] || 0), status: st.isNew ? 'just deployed' : 'live',
+        x: Math.round(Math.cos(rad) * R - 92), y: Math.round(Math.sin(rad) * R * 0.86 - 38),
+        border: i === sel ? '#121A20' : '#DCE2E6', shadow: i === sel ? '5px 5px 0 0 ' + st.col : 'none',
+        pressed: i === sel ? 'true' : 'false', pick: () => this.setState({ sel: i })
+      };
+    });
+    const links = all.map((st, i) => {
+      const a = n === 4 ? (-135 + i * 90) : (-90 + i * 360 / n);
+      const rad = a * Math.PI / 180;
+      const dx = Math.cos(rad) * R, dy = Math.sin(rad) * R * 0.86;
+      const deg = Math.atan2(dy, dx) * 180 / Math.PI;
+      const len = Math.max(20, Math.round(Math.hypot(dx, dy) - 104 - 50));
+      return { deg: Math.round(deg * 10) / 10, len, col: st.col === '#121A20' ? '#56606A' : st.col, dot: st.col, d1: (-i * 0.7).toFixed(2), d2: (-i * 0.7 - 1.4).toFixed(2) };
+    });
+    const sp = this.spark(s.acc);
+    const accNow = s.acc[s.acc.length - 1], acc0 = s.acc[0];
+    const bPe = Math.min(this.state.bPe, 100 - this.state.bAi - 5);
+    const total = this.state.counts.reduce((a, b) => a + b, 0);
+    return {
+      stationCount: n, stations, links,
+      casesK: fmt(this.state.learned), evals: fmt(1840 + n * 26), bench: fmt(212 + n * 4), totalToday: fmt(total),
+      feed: this.state.feed,
+      selName: s.name, selOutcome: s.outcome, selStatus: s.isNew ? 'just deployed' : 'live', selCol: s.col, selColSoft: s.soft,
+      selToday: fmt(this.state.counts[sel] || 0), selTime: s.time, selAuto: s.isNew ? '—' : s.auto + '%', selAcc: s.isNew ? '—' : accNow.toFixed(1) + '%',
+      selAi: s.ai, selSw: s.sw, selPe: 100 - s.ai - s.sw, selLine: sp.line, selArea: sp.area,
+      selDelta: s.isNew ? 'learning starts now' : '+' + (accNow - acc0).toFixed(1) + ' pts from own data',
+      models: [
+        { name: 'audit-coder', ver: 'v4', vs: '+3.1 vs. frontier', col: '#96C5EB' },
+        { name: 'credit-risk', ver: 'v2', vs: '+2.4 vs. frontier', col: '#C4B2E6' },
+        { name: 'invoice-extract', ver: 'v3', vs: '+1.8 vs. frontier', col: '#EBB0D8' },
+        { name: 'doc-parse', ver: 'v5', vs: '+2.7 vs. frontier', col: '#F2F5F7' }
+      ],
+      builderOpen: this.state.builder,
+      openBuilder: () => this.setState({ builder: true }),
+      closeBuilder: () => this.setState({ builder: false }),
+      outcome: this.state.outcome,
+      onOutcome: (e) => this.setState({ outcome: e.target.value }),
+      presets: this.presets.map((label) => ({ label, pick: () => this.setState({ outcome: label }) })),
+      bAi: this.state.bAi, bPe, bSw: 100 - this.state.bAi - bPe,
+      onAi: (e) => this.setState({ bAi: Number(e.target.value) }),
+      onPe: (e) => this.setState({ bPe: Number(e.target.value) }),
+      deploy: () => {
+        const oc = (this.state.outcome || 'A new business outcome').trim();
+        if (all.length >= 7) { this.setState({ builder: false }); return; }
+        const words = oc.split(' ').slice(0, 2).join(' ');
+        const ns = { name: words.charAt(0).toUpperCase() + words.slice(1) + ' Station', outcome: oc.endsWith('.') ? oc : oc + '.', col: '#96C5EB', soft: 'rgba(150,197,235,.35)', today: 0, time: '—', auto: 0, acc: [0, 0, 0, 0, 0, 0, 0, 1], ai: this.state.bAi, sw: 100 - this.state.bAi - bPe, isNew: true, what: ['Case S-%d handled by the new Station', 'Case S-%d routed to a person'] };
+        this.setState({ extra: this.state.extra.concat([ns]), counts: this.state.counts.concat([0]), sel: all.length, builder: false, outcome: '' });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
