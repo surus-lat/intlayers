@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Training Center · Live</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#37414A}a:hover{color:#121A20}
+.mono{font-family:"JetBrains Mono",monospace}
+.k{font:500 10.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.16em;color:#56606A;text-transform:uppercase}
+.live{animation:blink 2s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:3px;font:400 12.5px Inter,sans-serif}
+.chip:focus-visible{outline:2px solid #121A20;outline-offset:3px}
+.row{display:grid;grid-template-columns:250px 74px minmax(0,1fr) 150px;gap:22px;align-items:center;padding:11px 0;border-bottom:1px solid #EEF2F4}
+.row-in{animation:rin 1.2s ease-out both}@keyframes rin{from{background:rgba(150,197,235,.28)}to{background:transparent}}
+.trk{position:relative;height:10px;background:#EEF2F4;border-radius:2px}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:2px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.mark{position:absolute;top:-6px;width:2px;height:22px;background:#56606A}
+.tag{font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#37414A;border:1px solid #DCE2E6;border-radius:2px;padding:5px 6px;justify-self:start;background:#FFFFFF}
+.sec{display:flex;align-items:baseline;gap:12px;padding:16px 0 4px;border-bottom:1px solid #DCE2E6}
+.pulse{height:14px;width:120px;background-image:repeating-linear-gradient(90deg,#121A20 0 1.5px,transparent 1.5px var(--gap));animation:flow var(--sp) linear infinite;opacity:.75;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000)}
+@keyframes flow{to{background-position:-60px 0}}
+.scan{position:absolute;top:0;bottom:0;width:18%;background:linear-gradient(90deg,transparent,rgba(196,178,230,.9),transparent);animation:scan 1.8s ease-in-out infinite alternate}
+@keyframes scan{from{left:0}to{left:82%}}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;overflow:hidden;box-sizing:border-box;background-color:#FAFBFC;background-image:radial-gradient(rgba(18,26,32,.12) 1px,transparent 1.2px);background-size:24px 24px;color:#121A20;font:400 14px/1.45 Inter,sans-serif;-webkit-font-smoothing:antialiased">
+<header style="display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;padding:14px 32px;border-bottom:1px solid #DCE2E6;background:rgba(255,255,255,.9)"><div style="display:flex;align-items:center;gap:10px"><svg width="24" height="22" viewBox="0 0 40 37" role="img" aria-label="Intelligence Layers"><path d="M20 16.5 L40 26.5 L20 36.5 L0 26.5 Z" fill="#EBB0D8"></path><path d="M20 11 L40 21 L20 31 L0 21 Z" fill="#C4B2E6"></path><path d="M20 5.5 L40 15.5 L20 25.5 L0 15.5 Z" fill="#96C5EB"></path><path d="M20 0 L40 10 L20 20 L0 10 Z" fill="#121A20"></path></svg><span style="font:400 16px Inter,sans-serif">Intelligence Layers</span></div><span style="width:1px;height:20px;background:#B4BEC5"></span><div style="display:flex;flex-direction:column"><span class="k">Training Center · Valdor Group</span><span style="font:500 14px Inter,sans-serif">G · Live roster</span></div><span class="mono" style="margin-left:auto;font-size:11.5px;color:#37414A;padding:5px 9px;border:1px solid #DCE2E6;border-radius:3px;background:#FFFFFF">Compared only with Amazon Bedrock</span><span class="k" style="padding:4px 8px;border:1px dashed #B4BEC5;border-radius:3px">Demo · sample data</span></header>
+<div style="display:flex;flex-direction:column;gap:6px;padding:22px 40px 0"><span class="k" style="color:#121A20;border-bottom:1px solid #DCE2E6;padding:6px 0;align-self:flex-start">Medical · all outcomes</span><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px"><h1 style="margin:8px 0 0;font:300 32px/1.1 Inter,sans-serif;letter-spacing:-.02em">Every model, where it is right now.</h1><p style="margin:0;max-width:540px;font-size:14.5px;color:#37414A">Learning, being tested on real cases, or answering in production. Each one measured on its own outcome against the best Bedrock model.</p></div><div style="display:flex;gap:40px;margin-top:10px;align-items:flex-start"><div style="flex:1;min-width:0;background:#FFFFFF;border:1px solid #DCE2E6;border-radius:3px;padding:0 24px 10px"><div class="sec"><span class="k" style="color:#121A20">Training</span><span class="mono" style="font-size:11px;color:#56606A">{{nTrain}}</span><span style="font-size:12.5px;color:#56606A;margin-left:auto">The line is the best Bedrock model</span></div><sc-for list="{{trainRows}}" as="r" hint-placeholder-count="2"><div class="row {{r.cls}}" key="{{r.key}}"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="mono" style="font-size:13px;font-weight:500">{{r.name}}</span><span style="font-size:12.5px;color:#56606A">{{r.task}} · {{r.what}}</span></div><span class="tag">{{r.kind}}</span><div class="trk"><span class="fill" style="width:{{r.w}};background:{{r.col}}"></span><span class="mark" style="left:{{r.line}}"></span></div><span class="mono" style="font-size:11.5px;color:#37414A;display:flex;align-items:center;gap:8px"><span class="dot live" style="background:#96C5EB"></span>learning</span></div></sc-for><div class="sec"><span class="k" style="color:#121A20">Evaluating</span><span class="mono" style="font-size:11px;color:#56606A">{{nEval}}</span><span style="font-size:12.5px;color:#56606A;margin-left:auto">Held-out cases from real operation</span></div><sc-for list="{{evalRows}}" as="r" hint-placeholder-count="2"><div class="row {{r.cls}}" key="{{r.key}}"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="mono" style="font-size:13px;font-weight:500">{{r.name}}</span><span style="font-size:12.5px;color:#56606A">{{r.task}} · {{r.what}}</span></div><span class="tag">{{r.kind}}</span><div class="trk"><span class="fill" style="width:{{r.w}};background:{{r.col}}"></span><span class="scan"></span><span class="mark" style="left:{{r.line}}"></span></div><span class="mono" style="font-size:11.5px;color:#37414A;display:flex;align-items:center;gap:8px"><span class="dot live" style="background:#C4B2E6"></span>on real cases</span></div></sc-for><div class="sec"><span class="k" style="color:#121A20">In production</span><span class="mono" style="font-size:11px;color:#56606A">{{nServe}}</span><span style="font-size:12.5px;color:#56606A;margin-left:auto">Answering live, Valdor-owned</span></div><sc-for list="{{serveRows}}" as="r" hint-placeholder-count="2"><div class="row {{r.cls}}" key="{{r.key}}"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="mono" style="font-size:13px;font-weight:500">{{r.name}}</span><span style="font-size:12.5px;color:#56606A">{{r.task}} · {{r.what}}</span></div><span class="tag">{{r.kind}}</span><div class="trk"><span class="fill" style="width:{{r.w}};background:{{r.col}}"></span><span class="mark" style="left:{{r.line}}"></span></div><span class="pulse" style="--gap:{{r.gap}};--sp:{{r.sp}}" aria-label="answering in production"></span></div></sc-for></div><aside style="width:290px;flex:none;display:flex;flex-direction:column;gap:14px;padding-top:6px"><span class="k" style="color:#121A20">Just moved</span><sc-for list="{{log}}" as="e" hint-placeholder-count="4"><div class="{{e.cls}}" key="{{e.key}}" style="display:flex;gap:10px;font-size:13px;color:#37414A;border-left:2px solid {{e.col}};padding:2px 0 2px 10px"><span class="mono" style="font-size:11px;color:#56606A;flex:none;padding-top:2px">{{e.t}}</span><span>{{e.text}}</span></div></sc-for><span class="k" style="color:#121A20;margin-top:12px">How the edge is built</span><span style="font-size:13.5px;color:#37414A">New weights, a skill, a prompt or an inference setting. Any of them can cross the line, and all of it is Valdor's.</span><div style="display:flex;flex-direction:column;gap:8px"><span style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:14px;height:14px;flex:none;background:#96C5EB;border-radius:2px"></span>Learning</span><span style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:14px;height:14px;flex:none;background:#C4B2E6;border-radius:2px"></span>Being tested</span><span style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:14px;height:14px;flex:none;background:#121A20;border-radius:2px"></span>Past the best Bedrock model</span><span style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:14px;height:14px;flex:none;border-left:2px solid #56606A;height:14px;width:0;margin-left:6px"></span>The line to beat</span></div><span class="mono" style="font-size:10.5px;letter-spacing:.12em;color:#56606A;text-transform:uppercase;margin-top:6px">Read only · decisions happen elsewhere</span></aside></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.pool = [
+      ['triage-es v6', 'Triage', 'night shift calls', 'weights', .72],
+      ['skill · interpreter', 'Triage', 'calls in Guaraní-Spanish', 'skill', .72],
+      ['audit-rules v4', 'Claim audit', 'new 2027 policy terms', 'prompt', .74],
+      ['top-p 0.8 · coding', 'Coding', 'steadier code choices', 'params', .70],
+      ['intake-es v3', 'Transport intake', 'handwritten orders', 'weights', .71],
+      ['skill · bed finder', 'Transport intake', 'checks open beds first', 'skill', .71],
+      ['disc-sum v2', 'Discharge summaries', 'shorter, for the family', 'weights', .76],
+      ['prompt · prior-auth', 'Prior authorization', 'asks for missing studies', 'prompt', .73]
+    ];
+    this.n = 0;
+    const mk = (p, stage, perf, ev) => ({ id: ++this.n, name: p[0], task: p[1], what: p[2], kind: p[3], line: p[4], stage, perf, ev: ev || 0, target: p[4] + (Math.random() < .7 ? .08 + Math.random() * .12 : -.05), vol: 0, cls: '' });
+    this.mk = mk; this.pi = 4;
+    const items = [
+      mk(['triage-es v5', 'Triage', 'taught by Dra. Paz', 'weights', .72], 'serve', .84),
+      mk(['skill · policy lookup', 'Claim audit', 'authorizations', 'skill', .74], 'serve', .88),
+      mk(['med-code v2', 'Coding', 'primary diagnoses', 'weights', .70], 'serve', .78),
+      mk(['intake-es v2', 'Transport intake', 'round trips', 'prompt', .71], 'serve', .80),
+      mk(this.pool[0], 'train', .38), mk(this.pool[3], 'train', .55), mk(this.pool[2], 'eval', .80, .4)
+    ];
+    items.forEach((it, i) => { if (it.stage === 'serve') { it.gap = [4, 6, 7, 5][i] + 'px'; it.sp = [1.4, 2.2, 3, 1.8][i] + 's'; } });
+    items[4].target = .86; items[5].target = .66; items[6].target = .80;
+    this.state = { items, log: [
+      { key: 'a', t: '14:02', text: 'skill · policy lookup went to production on claim audit', col: '#121A20', cls: '' },
+      { key: 'b', t: '13:40', text: 'audit-rules v4 finished training, now tested on real cases', col: '#C4B2E6', cls: '' },
+      { key: 'c', t: '12:15', text: 'med-code v3 back to training: behind on secondary diagnoses', col: '#96C5EB', cls: '' }
+    ] };
+    this.reduce = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this.onReduce = () => this.sync();
+  }
+  componentDidMount() { this.sync(); if (this.reduce && this.reduce.addEventListener) this.reduce.addEventListener('change', this.onReduce); }
+  componentWillUnmount() { clearInterval(this.timer); if (this.reduce && this.reduce.removeEventListener) this.reduce.removeEventListener('change', this.onReduce); }
+  sync() { clearInterval(this.timer); this.timer = null; if (this.reduce && this.reduce.matches) return; this.timer = setInterval(() => this.step(), 1500); }
+  now() { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  step() {
+    let items = this.state.items.map((i) => ({ ...i, cls: '' }));
+    const events = [];
+    const say = (text, col) => events.push({ key: 'e' + Math.random(), t: this.now(), text, col, cls: 'row-in' });
+    items.forEach((it) => {
+      if (it.stage === 'train') {
+        it.perf = Math.min(it.target, it.perf + .008 + Math.random() * .018);
+        if (it.perf >= it.target - .001) { it.stage = 'eval'; it.ev = 0; it.cls = 'row-in'; say(it.name + ' finished training, now tested on real cases', '#C4B2E6'); }
+      } else if (it.stage === 'eval') {
+        it.ev += .12 + Math.random() * .08;
+        if (it.ev >= 1) {
+          if (it.perf > it.line) {
+            const old = items.find((o) => o.stage === 'serve' && o.task === it.task);
+            if (old) { it.gap = old.gap; it.sp = old.sp; old.stage = 'gone'; } else { it.gap = '6px'; it.sp = '2.4s'; }
+            it.stage = 'serve'; it.cls = 'row-in';
+            say(it.name + ' went to production on ' + it.task.toLowerCase() + (old ? ', replacing ' + old.name : ''), '#121A20');
+          } else {
+            it.stage = 'train'; it.target = it.line + .06 + Math.random() * .1; it.perf = Math.max(.3, it.perf - .12); it.cls = 'row-in';
+            say(it.name + ' back to training: still behind Bedrock on ' + it.task.toLowerCase(), '#96C5EB');
+          }
+        }
+      }
+    });
+    items = items.filter((i) => i.stage !== 'gone');
+    const pending = items.filter((i) => i.stage !== 'serve').length;
+    if (pending < 4 && Math.random() < .5) {
+      const p = this.pool[this.pi++ % this.pool.length];
+      if (!items.some((i) => i.name === p[0])) { const it = this.mk(p, 'train', .25 + Math.random() * .15); it.cls = 'row-in'; items.push(it); say(it.name + ' started training on ' + p[1].toLowerCase(), '#96C5EB'); }
+    }
+    this.setState({ items, log: events.concat(this.state.log.map((l) => ({ ...l, cls: '' }))).slice(0, 5) });
+  }
+  rows(stage) {
+    return this.state.items.filter((i) => i.stage === stage).map((i) => ({
+      key: 'r' + i.id, name: i.name, task: i.task, what: i.what, kind: i.kind, cls: i.cls,
+      w: Math.round(i.perf * 1000) / 10 + '%', line: Math.round(i.line * 1000) / 10 + '%',
+      col: stage === 'train' ? '#96C5EB' : stage === 'eval' ? '#C4B2E6' : (i.perf > i.line ? '#121A20' : '#8A949C'),
+      gap: i.gap || '6px', sp: i.sp || '2s'
+    }));
+  }
+  renderVals() {
+    const t = this.rows('train'), e = this.rows('eval'), s = this.rows('serve');
+    return { trainRows: t, evalRows: e, serveRows: s, nTrain: t.length, nEval: e.length, nServe: s.length, log: this.state.log };
+  }
+}
+</script>
+</body>
+</html>
