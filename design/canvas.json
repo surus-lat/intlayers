@@ -132,11 +132,83 @@
       "page": "tcD2"
     },
     "Impact.dc.html": {
+      "x": 12800,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "Impact · v9 · Actual: un bloque por número",
+      "is_interactive": true,
+      "page": "impact"
+    },
+    "Impact-v1.dc.html": {
       "x": 0,
       "y": 0,
       "w": 1440,
       "h": 960,
-      "title": "Impact & outcomes",
+      "title": "Impact · v1 · Primera versión, dashboard completo",
+      "is_interactive": true,
+      "page": "impact"
+    },
+    "Impact-v2.dc.html": {
+      "x": 1600,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Impact · v2 · Números gigantes",
+      "is_interactive": true,
+      "page": "impact"
+    },
+    "Impact-v3.dc.html": {
+      "x": 3200,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Impact · v3 · Números a la mitad",
+      "is_interactive": true,
+      "page": "impact"
+    },
+    "Impact-v4.dc.html": {
+      "x": 4800,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "Impact · v4 · Cajas vacías",
+      "is_interactive": true,
+      "page": "impact"
+    },
+    "Impact-v5.dc.html": {
+      "x": 6400,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "Impact · v5 · Cinco tarjetas separadas",
+      "is_interactive": true,
+      "page": "impact"
+    },
+    "Impact-v6.dc.html": {
+      "x": 8000,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "Impact · v6 · Sin la caja de abajo",
+      "is_interactive": true,
+      "page": "impact"
+    },
+    "Impact-v7.dc.html": {
+      "x": 9600,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "Impact · v7 · Tarjetas que abren cuatro cajas",
+      "is_interactive": true,
+      "page": "impact"
+    },
+    "Impact-v8.dc.html": {
+      "x": 11200,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "Impact · v8 · Detalle atrás, con velo y panel",
       "is_interactive": true,
       "page": "impact"
     }
@@ -165,7 +237,15 @@
     "TC-F4-Training.dc.html",
     "TC-G-Live.dc.html",
     "TC-Lab-v2.dc.html",
-    "Impact.dc.html"
+    "Impact.dc.html",
+    "Impact-v1.dc.html",
+    "Impact-v2.dc.html",
+    "Impact-v3.dc.html",
+    "Impact-v4.dc.html",
+    "Impact-v5.dc.html",
+    "Impact-v6.dc.html",
+    "Impact-v7.dc.html",
+    "Impact-v8.dc.html"
   ],
   "pages": [
     {

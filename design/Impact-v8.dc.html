@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Impact &amp; outcomes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.m{font:400 9.5px/1.3 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#56606A}
+.card{background:#FFFFFF;border:1.2px solid #121A20;border-radius:3px;box-sizing:border-box;box-shadow:5px 5px 0 0 #96C5EB}
+.soft{background:#FFFFFF;border:1px solid #DCE2E6;border-radius:3px;box-sizing:border-box}
+.num{font:300 24px/1.05 Inter,sans-serif;letter-spacing:-.02em;color:#121A20;font-variant-numeric:tabular-nums}
+.op{font:300 20px/1 Inter,sans-serif;color:#B4BEC5;align-self:center}
+.pt{all:unset;cursor:pointer;font:400 9.5px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent}
+.pt:focus-visible,.rowb:focus-visible{outline:2px solid #121A20;outline-offset:3px}
+.rowb{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:170px 150px minmax(0,1fr) 86px 86px 64px;gap:14px;align-items:center;padding:8px 10px;border-bottom:1px solid #F0F3F5;width:100%;font:400 11px/1.35 Inter,sans-serif;color:#37414A}
+.rowb:hover{background:#F6F8FA}
+.th{display:grid;grid-template-columns:170px 150px minmax(0,1fr) 86px 86px 64px;gap:14px;padding:10px 10px 6px;border-bottom:1px solid #DCE2E6}
+.tn{font-variant-numeric:tabular-nums;text-align:right}
+.lnk{transition:d .7s}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.kb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:7px;min-width:0;padding:16px 18px;background:#FFFFFF;border:1.2px solid #121A20;border-radius:3px;transition:transform .18s,box-shadow .18s}
+.kb:hover{transform:translate(-1px,-1px)}
+.kb:focus-visible{outline:2px solid #121A20;outline-offset:3px}
+.box{background:#FFFFFF;border:1px solid #E3E8EB;border-radius:3px;box-sizing:border-box}
+.back{display:flex;flex-direction:column;gap:18px;opacity:var(--op,.6);filter:saturate(var(--sat,.5)) blur(var(--blur,0px));transform:scale(var(--sc,.985));transform-origin:50% 0;transition:opacity .35s,filter .35s,transform .35s}
+.back.rev:hover,.back.rev:focus-within{opacity:1;filter:none;transform:none}
+.tw{position:absolute;right:10px;bottom:48px;width:150px;background:rgba(255,255,255,.96);border:1px solid #DCE2E6;border-radius:3px;box-shadow:0 6px 24px rgba(18,26,32,.08);padding:10px 12px;display:flex;flex-direction:column;gap:9px;z-index:5}
+.tw label{display:flex;flex-direction:column;gap:3px;font-size:10.5px;color:#37414A}
+.tw .row{display:flex;justify-content:space-between}
+.tw input[type=range]{width:100%;height:16px;margin:0;accent-color:#121A20;cursor:pointer}
+.tb{all:unset;cursor:pointer;font:400 9.5px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#37414A;border:1px solid #DCE2E6;border-radius:2px;padding:5px 7px}
+.tb:focus-visible{outline:2px solid #121A20;outline-offset:2px}
+.hint{font:400 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#8A949C}
+.seg{display:block;width:100%;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.tr{display:grid;grid-template-columns:200px 1fr 1fr 1fr;gap:14px;align-items:center;padding:6px 14px;border-bottom:1px solid #F0F3F5;font-size:11px;color:#37414A}
+.tr .v{font-variant-numeric:tabular-nums;text-align:right}
+</style>
+</helmet>
+<div style="position:relative;width:1440px;height:960px;overflow:hidden;box-sizing:border-box;background-color:#FAFBFC;background-image:linear-gradient(#EEF1F3 1px,transparent 1px),linear-gradient(90deg,#EEF1F3 1px,transparent 1px);background-size:48px 48px;color:#121A20;font:400 12px/1.45 Inter,sans-serif;-webkit-font-smoothing:antialiased">
+<header style="display:flex;align-items:center;gap:14px;padding:16px 28px"><svg width="16" height="15" viewBox="0 0 40 37" role="img" aria-label="Intelligence Layers"><path d="M20 16.5 L40 26.5 L20 36.5 L0 26.5 Z" fill="#EBB0D8"></path><path d="M20 11 L40 21 L20 31 L0 21 Z" fill="#C4B2E6"></path><path d="M20 5.5 L40 15.5 L20 25.5 L0 15.5 Z" fill="#96C5EB"></path><path d="M20 0 L40 10 L20 20 L0 10 Z" fill="#121A20"></path></svg><span style="font:400 12.5px Inter,sans-serif">Intelligence Layers</span><span style="width:1px;height:12px;background:#B4BEC5"></span><span class="m">Impact &amp; outcomes · Valdor Group</span><span class="m" style="margin-left:auto;border:1px dashed #B4BEC5;border-radius:2px;padding:3px 6px">demo · sample data</span></header>
+<div style="--acc:{{acc}};--op:{{T.op}};--sat:{{T.sat}};--sc:{{T.sc}};--blur:{{T.blur}};position:absolute;left:50%;top:152px;transform:translateX(-50%);width:1060px;display:flex;flex-direction:column;gap:18px"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px"><div style="display:flex;flex-direction:column;gap:7px"><span class="m">{{scopeKicker}}</span><h1 style="margin:0;font:300 22px/1.15 Inter,sans-serif;letter-spacing:-.01em">What the Layer did, and what it cost.</h1></div><nav aria-label="Period" style="display:flex;gap:14px;border-bottom:1px solid #DCE2E6"><sc-for list="{{periods}}" as="p" hint-placeholder-count="3"><button class="pt" type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="color:{{p.fg}};border-bottom-color:{{p.bd}}">{{p.label}}</button></sc-for></nav></div><div style="height:12px"></div><div role="group" aria-label="Impact in five numbers" style="display:grid;grid-template-columns:1.12fr 34px 1fr 34px 1fr 34px 1fr 30px 0.86fr;align-items:stretch"><button class="kb" type="button" onClick="{{K.work.pick}}" aria-pressed="{{K.work.on}}" aria-label="Work done: show details below" style="box-shadow:{{K.work.sh}};transform:{{K.work.tf}}"><span class="m" style="display:flex;justify-content:space-between"><span>Work done</span><span style="color:#121A20">{{K.work.arrow}}</span></span><span class="num">{{L.ops}}</span><span style="font-size:10.5px;line-height:1.35;color:#56606A">operations, {{L.hrs}} hours of work handed back to people</span></button><span class="op" style="justify-self:center">→</span><button class="kb" type="button" onClick="{{K.value.pick}}" aria-pressed="{{K.value.on}}" aria-label="Value created: show details below" style="box-shadow:{{K.value.sh}};transform:{{K.value.tf}}"><span class="m" style="display:flex;justify-content:space-between"><span>Value created</span><span style="color:#121A20">{{K.value.arrow}}</span></span><span class="num">{{L.val}}</span><span style="font-size:10.5px;line-height:1.35;color:#56606A">recovered, earned or saved in the business</span></button><span class="op" style="justify-self:center">−</span><button class="kb" type="button" onClick="{{K.cost.pick}}" aria-pressed="{{K.cost.on}}" aria-label="Cost: show details below" style="box-shadow:{{K.cost.sh}};transform:{{K.cost.tf}}"><span class="m" style="display:flex;justify-content:space-between"><span>Cost</span><span style="color:#121A20">{{K.cost.arrow}}</span></span><span class="num">{{L.cost}}</span><span style="font-size:10.5px;line-height:1.35;color:#56606A">inference, training and people in the loop</span></button><span class="op" style="justify-self:center">=</span><button class="kb" type="button" onClick="{{K.net.pick}}" aria-pressed="{{K.net.on}}" aria-label="Net: show details below" style="box-shadow:{{K.net.sh}};transform:{{K.net.tf}}"><span class="m" style="display:flex;justify-content:space-between"><span>Net</span><span style="color:#121A20">{{K.net.arrow}}</span></span><span class="num">{{L.net}}</span><span style="font-size:10.5px;line-height:1.35;color:#56606A">{{L.payback}}</span></button><span></span><div style="display:flex;flex-direction:column;gap:7px;min-width:0;padding:16px 18px;background:#121A20;border:1.2px solid #121A20;border-radius:3px;box-sizing:border-box;box-shadow:5px 5px 0 0 #96C5EB"><span class="m" style="color:#B4BEC5">Return</span><span class="num" style="color:#F2F5F7">{{L.ret}}</span><span style="font-size:10.5px;line-height:1.35;color:#B4BEC5">for every dollar spent</span></div></div><div style="height:{{gapPx}}"></div><div style="display:flex;align-items:center;gap:10px"><span style="width:6px;height:6px;border-radius:50%;background:{{acc}}"></span><span class="m" style="color:#8A949C">{{detailLabel}}</span><span style="flex:1;height:1px;background:#E3E8EB"></span></div><div class="back {{revCls}}"><div style="display:flex;gap:18px;align-items:stretch"><div class="box" style="flex:1;min-width:0;height:270px;padding:14px 16px 10px;display:flex;flex-direction:column;gap:10px;position:relative"><div style="display:{{emptyDisp}};position:absolute;inset:0;align-items:center;justify-content:center"><span class="hint">Click work done, value, cost or net to open it here</span></div><div style="display:{{fullDisp}};align-items:baseline;gap:10px"><span class="m" style="color:#121A20">{{D.bigTitle}}</span><span style="font-size:10.5px;color:#56606A">{{D.bigNote}}</span><span style="margin-left:auto;display:flex;gap:12px"><sc-for list="{{D.legend}}" as="l" hint-placeholder-count="3"><span style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:#37414A"><span style="width:8px;height:8px;background:{{l.col}};border:{{l.bd}}"></span>{{l.label}}</span></sc-for></span></div><div style="display:{{colsDisp}};flex:1;min-height:0;align-items:flex-end;gap:6px;padding-top:6px"><sc-for list="{{D.cols}}" as="c" hint-placeholder-count="12"><div style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:4px" title="{{c.tip}}"><div style="height:{{c.h}};display:flex;flex-direction:column;transition:height .5s cubic-bezier(.2,.8,.2,1)"><span class="seg" style="height:{{c.h4}};background:{{c.c4}}"></span><span class="seg" style="height:{{c.h3}};background:{{c.c3}}"></span><span class="seg" style="height:{{c.h2}};background:{{c.c2}}"></span><span class="seg" style="height:{{c.h1}};background:{{c.c1}}"></span></div><span style="font:400 9px 'JetBrains Mono',monospace;color:#56606A;text-align:center">{{c.m}}</span></div></sc-for></div><svg style="display:{{linesDisp}};flex:1;min-height:0;width:100%" viewBox="0 0 640 220" preserveAspectRatio="none" role="img" aria-label="Value and cost adding up"><line x1="0" y1="206" x2="640" y2="206" stroke="#DCE2E6" vector-effect="non-scaling-stroke"></line><path d="{{D.gap}}" fill="rgba(150,197,235,.35)"></path><path d="{{D.costPath}}" fill="none" stroke="#56606A" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></path><path d="{{D.valPath}}" fill="none" stroke="#121A20" stroke-width="1.6" vector-effect="non-scaling-stroke"></path><line x1="{{D.pbX}}" y1="10" x2="{{D.pbX}}" y2="206" stroke="#121A20" stroke-dasharray="2 3" vector-effect="non-scaling-stroke" style="opacity:{{D.pbOp}}"></line></svg><div style="display:{{linesDisp}};justify-content:space-between;font:400 9px 'JetBrains Mono',monospace;color:#56606A"><span>{{D.m0}}</span><span style="opacity:{{D.pbOp}}">paid back · {{D.pbM}}</span><span>{{D.m1}}</span></div></div><div style="width:300px;flex:none;display:flex;flex-direction:column;gap:14px"><div class="box" style="height:128px;padding:13px 16px;display:flex;flex-direction:column;gap:9px"><div style="display:{{fullDisp}};flex-direction:column;gap:9px"><span class="m" style="color:#121A20">{{D.splitTitle}}</span><div style="display:flex;height:8px;border-radius:1px;overflow:hidden"><sc-for list="{{D.split}}" as="s" hint-placeholder-count="3"><span style="width:{{s.w}};background:{{s.col}};transition:width .5s"></span></sc-for></div><div style="display:flex;flex-direction:column;gap:5px"><sc-for list="{{D.split}}" as="s" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;font-size:10.5px;color:#37414A"><span style="width:8px;height:8px;background:{{s.col}}"></span><span>{{s.label}}</span><span style="font-variant-numeric:tabular-nums">{{s.val}}</span></div></sc-for></div></div></div><div class="box" style="flex:1;padding:13px 16px;display:flex;flex-direction:column;gap:6px"><div style="display:{{fullDisp}};flex-direction:column;gap:6px;height:100%"><span class="m" style="color:#121A20">{{D.headTitle}}</span><span style="font:300 20px/1.1 Inter,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums">{{D.headNum}}</span><svg style="flex:1;min-height:0;width:100%" viewBox="0 0 268 60" preserveAspectRatio="none" aria-hidden="true"><path d="{{D.spark}}" fill="none" stroke="#121A20" stroke-width="1.4" vector-effect="non-scaling-stroke"></path></svg><span style="font-size:10.5px;line-height:1.4;color:#56606A">{{D.headNote}}</span></div></div></div></div><div class="box" style="height:150px;padding:4px 0 0"><div style="display:{{fullDisp}};flex-direction:column"><div class="tr" style="border-bottom:1px solid #DCE2E6;padding-top:6px"><span class="m">Station</span><span class="m" style="text-align:{{D.al}}">{{D.h1}}</span><span class="m" style="text-align:right">{{D.h2}}</span><span class="m" style="text-align:right">{{D.h3}}</span></div><sc-for list="{{D.rows}}" as="r" hint-placeholder-count="4"><div class="tr"><span style="display:flex;align-items:center;gap:8px;color:#121A20"><span style="width:7px;height:7px;background:{{r.col}};border-radius:1px"></span>{{r.name}}</span><span class="v" style="text-align:{{D.al}}">{{r.a}}</span><span class="v">{{r.b}}</span><span class="v" style="color:#121A20">{{r.c}}</span></div></sc-for></div></div></div></div><div class="tw" role="region" aria-label="Background controls"><div style="display:flex;align-items:center;justify-content:space-between"><span class="m" style="color:#121A20">Plano de atrás</span><button class="tb" type="button" onClick="{{T.toggle}}" aria-expanded="{{T.openA}}">{{T.toggleTxt}}</button></div><div style="display:{{T.disp}};flex-direction:column;gap:9px"><label><span class="row"><span>Velo</span><span class="mono" style="color:#121A20">{{T.veilTxt}}</span></span><input type="range" min="0" max="90" step="1" value="{{T.veilV}}" onChange="{{T.onVeil}}" aria-label="Velo"></label><label><span class="row"><span>Color</span><span class="mono" style="color:#121A20">{{T.satTxt}}</span></span><input type="range" min="0" max="100" step="1" value="{{T.satV}}" onChange="{{T.onSat}}" aria-label="Color"></label><label><span class="row"><span>Profundidad</span><span class="mono" style="color:#121A20">{{T.depthTxt}}</span></span><input type="range" min="0" max="8" step="0.5" value="{{T.depthV}}" onChange="{{T.onDepth}}" aria-label="Profundidad"></label><label><span class="row"><span>Desenfoque</span><span class="mono" style="color:#121A20">{{T.blurTxt}}</span></span><input type="range" min="0" max="4" step="0.25" value="{{T.blurV}}" onChange="{{T.onBlur}}" aria-label="Desenfoque"></label><label><span class="row"><span>Separación</span><span class="mono" style="color:#121A20">{{T.gapTxt}}</span></span><input type="range" min="0" max="80" step="1" value="{{T.gapV}}" onChange="{{T.onGap}}" aria-label="Separación"></label><label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" checked="{{T.rev}}" onChange="{{T.onRev}}" style="accent-color:#121A20;margin:0"> Se aclara al pasar el mouse</label><button class="tb" type="button" onClick="{{T.reset}}" style="align-self:flex-start">Reset</button></div></div>
+<span class="m" style="position:absolute;left:28px;bottom:20px;text-transform:none;letter-spacing:.08em">this is your platform</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    this.S = [
+      { id: 'audit', name: 'Medical Audit', col: '#96C5EB', st: 0, max: 108000, tau: 2.4, v: 3.4, c0: .62, setup: 85000, retrain: 18000, rev: .30, revEnd: .06, hcost: 1.9, mins: 7, metric: 'Leakage in paid claims', before: '3.1%', after: '1.2%' },
+      { id: 'credit', name: 'Credit Assessment', col: '#C4B2E6', st: 2, max: 21000, tau: 2, v: 31, c0: 2.4, setup: 120000, retrain: 26000, rev: .45, revEnd: .18, hcost: 4.5, mins: 38, metric: 'Time to a credit decision', before: '3 days', after: '6 min' },
+      { id: 'invoice', name: 'Invoice Processing', col: '#EBB0D8', st: 1, max: 150000, tau: 1.8, v: 1.15, c0: .21, setup: 40000, retrain: 9000, rev: .15, revEnd: .04, hcost: 1.1, mins: 4, metric: 'Cost to post an invoice', before: 'US$ 3.40', after: 'US$ 0.38' },
+      { id: 'docs', name: 'Document Intelligence', col: '#121A20', st: 4, max: 260000, tau: 2.6, v: .42, c0: .07, setup: 55000, retrain: 12000, rev: .12, revEnd: .03, hcost: .6, mins: 2.5, metric: 'Time to find a clause', before: '2.5 h', after: '12 s' }
+    ];
+    this.state = { period: 12, open: null, tw: { veil: 40, sat: 50, depth: 1.5, blur: 0, gap: 22, rev: true }, twOpen: true };
+  }
+  month(s, m) {
+    if (m < s.st) return { rv: 0, ops: 0, val: 0, inf: 0, trn: 0, ppl: 0, hrs: 0 };
+    const a = m - s.st, ops = Math.round(s.max * (1 - Math.exp(-(a + 1) / s.tau)));
+    const c = s.c0 * (0.5 + 0.5 * Math.exp(-a / 4)), r = s.revEnd + (s.rev - s.revEnd) * Math.exp(-a / 3);
+    return { rv: ops * r, ops, val: ops * s.v, inf: ops * c, trn: a === 0 ? s.setup : (a % 3 === 0 ? s.retrain : 0), ppl: ops * r * s.hcost, hrs: ops * s.mins / 60 };
+  }
+  series(list, from) {
+    const out = [];
+    for (let m = from; m < 12; m++) {
+      const t = { rv: 0, ops: 0, val: 0, inf: 0, trn: 0, ppl: 0, hrs: 0 };
+      list.forEach((s) => { const x = this.month(s, m); for (const k in t) t[k] += x[k]; });
+      t.cost = t.inf + t.trn + t.ppl; out.push(t);
+    }
+    return out;
+  }
+  sum(ser) { const t = { rv: 0, ops: 0, val: 0, inf: 0, trn: 0, ppl: 0, hrs: 0, cost: 0 }; ser.forEach((x) => { for (const k in t) t[k] += x[k]; }); return t; }
+  usd(x) { return x >= 1e6 ? 'US$ ' + (x / 1e6).toFixed(1) + 'M' : x >= 1e3 ? 'US$ ' + Math.round(x / 1e3) + 'k' : 'US$ ' + x.toFixed(2); }
+  n(x) { return x >= 1e6 ? (x / 1e6).toFixed(2) + 'M' : x >= 1e3 ? Math.round(x / 1e3) + 'k' : String(Math.round(x)); }
+  short(i) { return this.M[i].slice(0, 3); }
+  cols(from, segsFn, colors) {
+    const out = [];
+    for (let m = from; m < 12; m++) { const segs = segsFn(m); out.push({ m: this.short(m), segs, tot: segs.reduce((a, b) => a + b, 0) }); }
+    const max = Math.max(...out.map((c) => c.tot)) || 1;
+    return out.map((c) => {
+      const o = { m: c.m, h: Math.round(c.tot / max * 1000) / 10 + '%', tip: c.m };
+      for (let i = 0; i < 4; i++) { const v = c.segs[i] || 0; o['h' + (i + 1)] = c.tot ? Math.round(v / c.tot * 1000) / 10 + '%' : '0%'; o['c' + (i + 1)] = colors[i] || 'transparent'; }
+      return o;
+    });
+  }
+  spark(vals) {
+    const mx = Math.max(...vals), mn = Math.min(...vals);
+    return 'M' + vals.map((v, i) => Math.round(4 + 260 * i / Math.max(1, vals.length - 1)) + ' ' + Math.round((6 + 48 * (mx - v) / ((mx - mn) || 1)) * 10) / 10).join(' L ');
+  }
+  pct(a, b) { return Math.round(a / b * 100) + '%'; }
+  detail(key, from, tot, pb) {
+    const S = this.S, stCol = S.map((s) => s.col);
+    const per = S.map((s) => ({ s, t: this.sum(this.series([s], from)) }));
+    const ser = this.series(S, from);
+    const leg = (arr) => arr.map(([label, col]) => ({ label, col, bd: col === '#FFFFFF' ? '1px solid #B4BEC5' : '0' }));
+    const stLeg = leg(S.map((s) => [s.name, s.col]));
+    if (key === 'work') return {
+      bigTitle: 'Operations per month', bigNote: 'by Station', legend: stLeg, mode: 'cols',
+      cols: this.cols(from, (m) => S.map((s) => this.month(s, m).ops), stCol),
+      splitTitle: 'How the work was done', split: [['End to end, no one touched it', '#121A20', tot.ops - tot.rv], ['A person in the loop', '#C4B2E6', tot.rv]].map(([label, col, v]) => ({ label, col, w: this.pct(v, tot.ops), val: this.pct(v, tot.ops) })),
+      headTitle: 'Hours handed back', headNum: Math.round(tot.hrs).toLocaleString('en-US') + ' h', headNote: 'About ' + Math.round(tot.hrs / 1800) + ' people working a full year, free for work only people can do.',
+      spark: this.spark(ser.map((x) => x.hrs)),
+      h1: 'Operations', h2: 'End to end', h3: 'Hours back',
+      rows: per.map(({ s, t }) => ({ name: s.name, col: s.col, a: this.n(t.ops), b: t.ops ? this.pct(t.ops - t.rv, t.ops) : '—', c: Math.round(t.hrs).toLocaleString('en-US') }))
+    };
+    if (key === 'value') {
+      const kinds = [['Recovered', '#96C5EB', per[0].t.val], ['Earned', '#C4B2E6', per[1].t.val], ['Saved', '#EBB0D8', per[2].t.val + per[3].t.val]];
+      const mv = ser.map((x) => x.val);
+      return {
+        bigTitle: 'Value created per month', bigNote: 'by Station', legend: stLeg, mode: 'cols',
+        cols: this.cols(from, (m) => S.map((s) => this.month(s, m).val), stCol),
+        splitTitle: 'Where the value comes from', split: kinds.map(([label, col, v]) => ({ label, col, w: this.pct(v, tot.val), val: this.usd(v) })),
+        headTitle: 'Value in ' + this.M[11], headNum: this.usd(mv[mv.length - 1]), headNote: 'In a single month, and still climbing as each Station matures.',
+        spark: this.spark(mv),
+        h1: 'What moved', h2: 'Before → after', h3: 'Value', al: 'left',
+        rows: per.map(({ s, t }) => ({ name: s.name, col: s.col, a: s.metric, b: s.before + ' → ' + s.after, c: this.usd(t.val) }))
+      };
+    }
+    if (key === 'cost') {
+      const cpo = [];
+      for (let m = from; m < 12; m++) { const act = S.filter((s) => m >= s.st); if (!act.length) continue; const run = (s, k) => { const x = this.month(s, k); return (x.inf + x.ppl) / x.ops; }; cpo.push(act.reduce((a, s) => a + run(s, m) / run(s, s.st), 0) / act.length); }
+      return {
+        bigTitle: 'Cost per month', bigNote: 'what it took to run and improve the Layer', legend: leg([['Inference', '#96C5EB'], ['Training and evaluation', '#C4B2E6'], ['People in the loop', '#EBB0D8']]), mode: 'cols',
+        cols: this.cols(from, (m) => { const x = this.series(S, m)[0]; return [x.inf, x.trn, x.ppl]; }, ['#96C5EB', '#C4B2E6', '#EBB0D8']),
+        splitTitle: 'Where the cost goes', split: [['Inference', '#96C5EB', tot.inf], ['Training and evaluation', '#C4B2E6', tot.trn], ['People in the loop', '#EBB0D8', tot.ppl]].map(([label, col, v]) => ({ label, col, w: this.pct(v, tot.cost), val: this.usd(v) })),
+        headTitle: 'Cost per operation', headNum: '−' + Math.round((1 - cpo[cpo.length - 1] / cpo[0]) * 100) + '%', headNote: 'People step back from routine cases and models get distilled. The work gets cheaper the more it runs.',
+        spark: this.spark(cpo),
+        h1: 'Cost', h2: 'Per operation', h3: 'Share of its value',
+        rows: per.map(({ s, t }) => ({ name: s.name, col: s.col, a: this.usd(t.cost), b: t.ops ? this.usd(t.cost / t.ops) : '—', c: t.val ? this.pct(t.cost, t.val) : '—' }))
+      };
+    }
+    // net
+    const X0 = 0, X1 = 640, Y0 = 206, Y1 = 10;
+    let a = 0, b = 0; const cv = [0], cc = [0];
+    ser.forEach((x) => { a += x.val; b += x.cost; cv.push(a); cc.push(b); });
+    const top = Math.max(a, b) * 1.05 || 1;
+    const px = (i) => Math.round((X0 + (X1 - X0) * i / ser.length) * 10) / 10, py = (v) => Math.round((Y0 - (Y0 - Y1) * v / top) * 10) / 10;
+    const line = (arr) => 'M' + arr.map((v, i) => px(i) + ' ' + py(v)).join(' L ');
+    const valPath = line(cv), costPath = line(cc);
+    const pbs = S.map((s) => { let v = 0, c = 0; for (let m = 0; m < 12; m++) { const x = this.month(s, m); v += x.val; c += x.inf + x.trn + x.ppl; if (x.ops && v >= c) return this.M[m].slice(0, 3); } return '—'; });
+    const first = Math.min(...S.map((s) => s.st));
+    return {
+      bigTitle: 'Value and cost, adding up', bigNote: 'the shaded gap is the net', legend: leg([['Value', '#121A20'], ['Cost', '#FFFFFF'], ['Net', 'rgba(150,197,235,.5)']]), mode: 'lines',
+      valPath, costPath, gap: valPath + ' L ' + cc.map((v, i) => px(i) + ' ' + py(v)).reverse().join(' L ') + ' Z',
+      pbX: pb >= from ? px(pb - from + 1) : -10, pbOp: pb >= from ? 1 : 0, pbM: this.short(pb), m0: this.short(from), m1: this.short(11),
+      splitTitle: 'Net by Station', split: per.map(({ s, t }) => ({ label: s.name, col: s.col, w: this.pct(Math.max(0, t.val - t.cost), tot.val - tot.cost), val: this.usd(t.val - t.cost) })),
+      headTitle: 'Paid back', headNum: this.M[pb], headNote: (pb - first + 1) + ' month' + (pb - first ? 's' : '') + ' after the first Station went live, setup included.',
+      spark: this.spark(ser.map((x) => x.val - x.cost)),
+      h1: 'Net', h2: 'Return', h3: 'Paid back',
+      rows: per.map(({ s, t }, i) => ({ name: s.name, col: s.col, a: this.usd(t.val - t.cost), b: t.cost ? (t.val / t.cost).toFixed(1) + '×' : '—', c: pbs[i] }))
+    };
+  }
+  tweaks() {
+    const t = this.state.tw, set = (k) => (e) => this.setState({ tw: { ...this.state.tw, [k]: Number(e.target.value) } });
+    return {
+      op: String(1 - t.veil / 100), sat: String(t.sat / 100), sc: String(1 - t.depth / 100), blur: t.blur + 'px',
+      veilV: t.veil, satV: t.sat, depthV: t.depth, blurV: t.blur, gapV: t.gap,
+      veilTxt: t.veil + '%', satTxt: t.sat + '%', depthTxt: t.depth + '%', blurTxt: t.blur + 'px', gapTxt: t.gap + 'px',
+      onVeil: set('veil'), onSat: set('sat'), onDepth: set('depth'), onBlur: set('blur'), onGap: set('gap'),
+      rev: t.rev, onRev: (e) => this.setState({ tw: { ...this.state.tw, rev: e.target.checked } }),
+      reset: () => this.setState({ tw: { veil: 40, sat: 50, depth: 1.5, blur: 0, gap: 22, rev: true } }),
+      disp: this.state.twOpen ? 'flex' : 'none', openA: this.state.twOpen ? 'true' : 'false', toggleTxt: this.state.twOpen ? '–' : '+',
+      toggle: () => this.setState({ twOpen: !this.state.twOpen })
+    };
+  }
+  renderVals() {
+    const P = this.state.period, from = 12 - P, open = this.state.open;
+    const ser = this.series(this.S, from), tot = this.sum(ser);
+    const full = this.series(this.S, 0); let cv = 0, cc = 0, pb = -1;
+    full.forEach((x, m) => { cv += x.val; cc += x.cost; if (pb < 0 && x.ops && cv >= cc) pb = m; });
+    const label = { 3: 'last quarter', 6: 'last 6 months', 12: 'last 12 months' }[P];
+    const colors = { work: '#C4B2E6', value: '#96C5EB', cost: '#EBB0D8', net: '#B4BEC5' };
+    const K = {};
+    Object.keys(colors).forEach((k) => {
+      const on = open === k;
+      K[k] = { on: on ? 'true' : 'false', arrow: on ? '↓' : '', sh: on ? '8px 8px 0 0 ' + colors[k] : '5px 5px 0 0 ' + colors[k], tf: on ? 'translate(-2px,-2px)' : 'none', pick: () => this.setState({ open: on ? null : k }) };
+    });
+    const empty = { bigTitle: '', bigNote: '', legend: [], cols: [], split: [], rows: [], spark: 'M0 0', valPath: 'M0 0', costPath: 'M0 0', gap: 'M0 0', pbX: -10, pbOp: 0, mode: '' };
+    const D = open ? { al: 'right', ...this.detail(open, from, tot, pb) } : empty;
+    return {
+      scopeKicker: 'All stations · ' + label,
+      periods: [[3, 'Quarter'], [6, '6 months'], [12, '12 months']].map(([p, l]) => ({ label: l, on: p === P ? 'true' : 'false', fg: p === P ? '#121A20' : '#56606A', bd: p === P ? '#121A20' : 'transparent', pick: () => this.setState({ period: p }) })),
+      L: { ops: this.n(tot.ops), hrs: Math.round(tot.hrs).toLocaleString('en-US'), val: this.usd(tot.val), cost: this.usd(tot.cost), net: this.usd(tot.val - tot.cost), ret: (tot.val / tot.cost).toFixed(1) + '×', payback: pb < 0 ? 'not paid back yet' : 'paid back in ' + this.short(pb) + ', setup included' },
+      K, D, acc: open ? colors[open] : '#DCE2E6', T: this.tweaks(), revCls: this.state.tw.rev ? 'rev' : '', gapPx: this.state.tw.gap + 'px',
+      detailLabel: open ? 'detail · ' + { work: 'work done', value: 'value created', cost: 'cost', net: 'net' }[open] : 'detail', emptyDisp: open ? 'none' : 'flex', fullDisp: open ? 'flex' : 'none',
+      colsDisp: D.mode === 'cols' ? 'flex' : 'none', linesDisp: D.mode === 'lines' ? 'flex' : 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>
