@@ -1,0 +1,12 @@
+# Intelligence Layers
+
+Página de Intelligence Layers (by SURUS): el pipeline hacia /triage como ejemplo de una Station, sobre un fondo de grilla en fuga infinita.
+
+## Contenido
+
+- `design/Main.dc.html`: fuente del artboard de Claude Design (formato `.dc.html`). Se abre y se edita desde el canvas de diseño. No corre solo en un navegador, porque necesita el runtime del canvas.
+- Diseño en vivo: https://claude.ai/artifact/LTEENyDoWYcYfYgU4mJhSG
+
+## Estado
+
+En diseño. El panel flotante de ajustes (velocidad del fondo, cuadraditos de color, mostrar u ocultar Stations, reset) es una herramienta de exploración y se saca cuando se fijen los valores.
