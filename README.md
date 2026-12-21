@@ -14,6 +14,9 @@ Página de Intelligence Layers (by SURUS): el pipeline hacia /triage como ejempl
 - `design/TC-Lab.dc.html`: dirección D elegida, con selector de tareas (dominio Medical fijo).
 - `design/TC-Explore.dc.html`: exploración en abanico (E).
 - `design/TC-F*.dc.html`: segunda iteración a partir de la D: F1 Overview, F2 Trajectory, F3 Contexts, F4 In training.
+- `design/TC-G-Live.dc.html`: lista viva de solo lectura (entrenando, evaluando, en producción), a escala Intelligence Layers.
+- `design/TC-Lab-v2.dc.html`: **Training Center actual.** La D con una pestaña Plot / Live; Live muestra, en el lugar del gráfico, los modelos de la tarea elegida que están entrenando, evaluando o haciendo inferencia.
+- `design/IDEAS.md`: ideas guardadas (dónde querés estar en la frontera).
 
 ## Estado
 
