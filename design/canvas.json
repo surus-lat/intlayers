@@ -121,6 +121,15 @@
       "title": "Training Center · G · Live roster",
       "is_interactive": true,
       "page": "tcG"
+    },
+    "TC-Lab-v2.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Training Center · D · Lab v2",
+      "is_interactive": true,
+      "page": "tcD2"
     }
   },
   "createdOnFiles": {
@@ -145,7 +154,8 @@
     "TC-F2-Trajectory.dc.html",
     "TC-F3-Contexts.dc.html",
     "TC-F4-Training.dc.html",
-    "TC-G-Live.dc.html"
+    "TC-G-Live.dc.html",
+    "TC-Lab-v2.dc.html"
   ],
   "pages": [
     {
@@ -167,6 +177,10 @@
     {
       "id": "tcD",
       "name": "Training · D · Lab"
+    },
+    {
+      "id": "tcD2",
+      "name": "Training · D · Lab v2"
     },
     {
       "id": "tcE",
