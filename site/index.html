@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Un vistazo · POST /triage · fondo infinito</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Orbit&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#37414A}a:hover{color:#121A20}
+.gl line{stroke:rgba(18,26,32,.13);stroke-width:1;vector-effect:non-scaling-stroke;shape-rendering:geometricPrecision}
+.hz{animation:near var(--dur,28s) linear infinite}
+.paused .hz{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.hz{animation-play-state:paused}}
+@keyframes near{0.00%{transform:translateY(203.6px);opacity:0.00}6.25%{transform:translateY(206.9px);opacity:0.02}12.50%{transform:translateY(210.6px);opacity:0.05}18.75%{transform:translateY(214.9px);opacity:0.08}25.00%{transform:translateY(219.8px);opacity:0.12}31.25%{transform:translateY(225.5px);opacity:0.16}37.50%{transform:translateY(232.2px);opacity:0.21}43.75%{transform:translateY(240.2px);opacity:0.27}50.00%{transform:translateY(250.0px);opacity:0.35}56.25%{transform:translateY(262.1px);opacity:0.44}62.50%{transform:translateY(277.7px);opacity:0.55}68.75%{transform:translateY(298.1px);opacity:0.71}75.00%{transform:translateY(326.5px);opacity:0.92}81.25%{transform:translateY(368.2px);opacity:1.00}87.50%{transform:translateY(435.7px);opacity:1.00}93.75%{transform:translateY(563.8px);opacity:1.00}100.00%{transform:translateY(900.0px);opacity:1.00}}
+.flt{-webkit-text-stroke:8px #FAFBFC;paint-order:stroke fill}
+.swb:hover span{opacity:1!important}
+.it{position:absolute;left:0;top:0;transform-origin:0 0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.it:active,.it2:active{cursor:grabbing}.it2{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;padding:6px}
+.rz{position:absolute;right:-7px;bottom:-7px;width:12px;height:12px;box-sizing:border-box;border:1.5px solid #121A20;background:#FFFFFF;border-radius:2px;cursor:nwse-resize;opacity:0;transition:opacity .15s;touch-action:none}.rzp{right:auto;bottom:auto;left:-7px;top:-7px}.it:hover>.rz,.it2:hover>.rz,div:hover>.rzp{opacity:1}@media (hover:none){.rz{opacity:.35}}
+.tx{padding:2px 4px;margin:-2px -4px}.tx [contenteditable]{outline:none;cursor:text;border-radius:2px}.tx [contenteditable]:focus{box-shadow:0 0 0 1px #96C5EB}
+.grip{position:absolute;left:-22px;top:50%;transform:translateY(-50%);width:18px;height:24px;display:grid;place-items:center;font:400 13px/1 JetBrains Mono,monospace;color:#56606A;cursor:grab;opacity:0;transition:opacity .15s;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-text-stroke:0}.tx:hover>.grip,.tx:hover>.rz,.tx:focus-within>.grip{opacity:1}@media (hover:none){.grip{opacity:.4}}.swb:focus-visible span{opacity:1!important}
+@media (max-width:820px){.free{height:auto!important;display:flex;flex-direction:column;gap:14px;padding-top:32px}.free>*{position:relative!important;left:auto!important;top:auto!important;width:auto!important}.free>h1{margin-top:14px!important}}
+svg.dag .box{fill:#fff;stroke:#DCE2E6}svg.dag .zone{fill:none;stroke:#96C5EB;stroke-dasharray:5 5}svg.dag .rule{stroke:#DCE2E6}
+svg.dag .ours{fill:#fff;stroke:#121A20;stroke-width:1.2}svg.dag .surus{fill:#fff;stroke:#121A20;stroke-width:1.2}svg.dag .well{fill:#EAF0F2;stroke:none}svg.dag .node{fill:#121A20;stroke:#121A20}
+svg.dag .plate{fill:#96C5EB}svg.dag .il-flow-1{fill:#96C5EB}svg.dag .il-flow-2{fill:#C4B2E6}svg.dag .il-flow-3{fill:#EBB0D8}svg.dag .il-flow-4{fill:#121A20}
+svg.dag .link-aq{fill:none;stroke:#121A20;stroke-width:1.2}svg.dag .link-gr{fill:none;stroke:#B4BEC5}svg.dag .mk-aq{fill:#121A20}svg.dag .mk-gr{fill:#B4BEC5}
+svg.dag .t{font:400 17px Inter,sans-serif;fill:#121A20}svg.dag .ts{font:400 12.5px Inter,sans-serif;fill:#37414A}svg.dag .nd{fill:#B7BDC1}
+svg.dag .m{font:400 10.5px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;fill:#56606A}svg.dag .ma{font:400 10.5px "JetBrains Mono",monospace;letter-spacing:.14em;fill:#121A20}
+svg.dag .mr{font:400 12.5px "JetBrains Mono",monospace;fill:#37414A}svg.dag .mra{font:400 12.5px "JetBrains Mono",monospace;fill:#121A20}svg.dag .n{font:400 15px "JetBrains Mono",monospace;fill:#F2F5F7}
+svg.dag .float{paint-order:stroke;stroke:#FAFBFC;stroke-width:7px;stroke-linejoin:round}
+.founder-wrap{position:relative;animation:cta-in 320ms cubic-bezier(0.23,1,0.32,1) 500ms both}
+.founder-halo{position:absolute;left:50%;top:50%;width:230px;height:96px;margin:-48px 0 0 -115px;border-radius:50%;background:radial-gradient(closest-side,rgba(150,197,235,.5),rgba(150,197,235,0));filter:blur(8px);pointer-events:none;opacity:.3;animation:halo-breathe 2.8s cubic-bezier(0.45,0,0.55,1) infinite alternate}
+@keyframes cta-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes halo-breathe{from{opacity:.2;transform:scale(.96)}to{opacity:.6;transform:scale(1.08)}}
+.founder-cta{position:relative;display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border:1.2px solid #121A20;border-radius:3px;background:#FFFFFF;color:#121A20;font:500 15px/1 Inter,sans-serif;text-decoration:none;box-shadow:5px 5px 0 0 #96C5EB;-webkit-text-stroke:0;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),box-shadow 160ms cubic-bezier(0.23,1,0.32,1)}
+.founder-cta:active{transform:scale(0.97)}
+.founder-cta .ar{display:inline-block;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+@media (hover:hover) and (pointer:fine){
+.founder-cta:hover{transform:translateY(-2px);box-shadow:7px 7px 0 0 #96C5EB}
+.founder-cta:hover .ar{transform:translateX(3px)}
+}
+@media (prefers-reduced-motion: reduce){
+.founder-wrap{animation:none}
+.founder-halo{animation:none;opacity:.35;transform:none}
+.founder-cta,.founder-cta .ar{transition:none}
+}
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;overflow:hidden;background:#FAFBFC;color:#121A20;font:400 16px/1.5 Inter,sans-serif;-webkit-font-smoothing:antialiased">
+<div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+<svg class="gl {{pausedCls}}" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" style="position:absolute;left:0;bottom:0;width:100%;height:900px;--dur:{{dur}}s" aria-hidden="true"><g><line x1="800" y1="150" x2="-3434" y2="1500"></line><line x1="800" y1="150" x2="-3131" y2="1500"></line><line x1="800" y1="150" x2="-2829" y2="1500"></line><line x1="800" y1="150" x2="-2526" y2="1500"></line><line x1="800" y1="150" x2="-2224" y2="1500"></line><line x1="800" y1="150" x2="-1922" y2="1500"></line><line x1="800" y1="150" x2="-1619" y2="1500"></line><line x1="800" y1="150" x2="-1317" y2="1500"></line><line x1="800" y1="150" x2="-1014" y2="1500"></line><line x1="800" y1="150" x2="-712" y2="1500"></line><line x1="800" y1="150" x2="-410" y2="1500"></line><line x1="800" y1="150" x2="-107" y2="1500"></line><line x1="800" y1="150" x2="195" y2="1500"></line><line x1="800" y1="150" x2="498" y2="1500"></line><line x1="800" y1="150" x2="800" y2="1500"></line><line x1="800" y1="150" x2="1102" y2="1500"></line><line x1="800" y1="150" x2="1405" y2="1500"></line><line x1="800" y1="150" x2="1707" y2="1500"></line><line x1="800" y1="150" x2="2010" y2="1500"></line><line x1="800" y1="150" x2="2312" y2="1500"></line><line x1="800" y1="150" x2="2614" y2="1500"></line><line x1="800" y1="150" x2="2917" y2="1500"></line><line x1="800" y1="150" x2="3219" y2="1500"></line><line x1="800" y1="150" x2="3522" y2="1500"></line><line x1="800" y1="150" x2="3824" y2="1500"></line><line x1="800" y1="150" x2="4126" y2="1500"></line><line x1="800" y1="150" x2="4429" y2="1500"></line><line x1="800" y1="150" x2="4731" y2="1500"></line><line x1="800" y1="150" x2="5034" y2="1500"></line></g><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(203.6px);opacity:0.00;animation-delay:calc(var(--dur) * -0.0000)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(205.3px);opacity:0.01;animation-delay:calc(var(--dur) * -0.0333)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(207.1px);opacity:0.03;animation-delay:calc(var(--dur) * -0.0667)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(209.1px);opacity:0.04;animation-delay:calc(var(--dur) * -0.1000)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(211.1px);opacity:0.06;animation-delay:calc(var(--dur) * -0.1333)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(213.4px);opacity:0.07;animation-delay:calc(var(--dur) * -0.1667)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(215.8px);opacity:0.09;animation-delay:calc(var(--dur) * -0.2000)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(218.4px);opacity:0.11;animation-delay:calc(var(--dur) * -0.2333)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(221.2px);opacity:0.13;animation-delay:calc(var(--dur) * -0.2667)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(224.3px);opacity:0.15;animation-delay:calc(var(--dur) * -0.3000)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(227.6px);opacity:0.18;animation-delay:calc(var(--dur) * -0.3333)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(231.2px);opacity:0.21;animation-delay:calc(var(--dur) * -0.3667)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(235.2px);opacity:0.24;animation-delay:calc(var(--dur) * -0.4000)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(239.6px);opacity:0.27;animation-delay:calc(var(--dur) * -0.4333)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(244.5px);opacity:0.31;animation-delay:calc(var(--dur) * -0.4667)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(250.0px);opacity:0.35;animation-delay:calc(var(--dur) * -0.5000)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(256.1px);opacity:0.39;animation-delay:calc(var(--dur) * -0.5333)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(263.1px);opacity:0.44;animation-delay:calc(var(--dur) * -0.5667)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(271.0px);opacity:0.50;animation-delay:calc(var(--dur) * -0.6000)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(280.1px);opacity:0.57;animation-delay:calc(var(--dur) * -0.6333)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(290.6px);opacity:0.65;animation-delay:calc(var(--dur) * -0.6667)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(303.1px);opacity:0.74;animation-delay:calc(var(--dur) * -0.7000)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(317.9px);opacity:0.85;animation-delay:calc(var(--dur) * -0.7333)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(336.0px);opacity:0.99;animation-delay:calc(var(--dur) * -0.7667)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(358.3px);opacity:1.00;animation-delay:calc(var(--dur) * -0.8000)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(386.8px);opacity:1.00;animation-delay:calc(var(--dur) * -0.8333)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(424.4px);opacity:1.00;animation-delay:calc(var(--dur) * -0.8667)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(476.1px);opacity:1.00;animation-delay:calc(var(--dur) * -0.9000)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(551.8px);opacity:1.00;animation-delay:calc(var(--dur) * -0.9333)"></line><line class="hz" x1="-3000" y1="0" x2="4600" y2="0" style="transform:translateY(673.3px);opacity:1.00;animation-delay:calc(var(--dur) * -0.9667)"></line></svg>
+<div style="position:absolute;inset:0;background:linear-gradient(to bottom,#FAFBFC 0%,#FAFBFC calc(100% - 760px),rgba(250,251,252,.55) calc(100% - 690px),rgba(250,251,252,0) calc(100% - 560px))"></div>
+</div>
+
+<div style="position:fixed;right:16px;bottom:16px;z-index:20;width:240px;max-width:calc(100vw - 40px);transform:{{T.panel}};transform-origin:100% 100%"><div style="position:relative;display:flex;flex-direction:column;gap:4px;box-sizing:border-box;padding:0 12px 10px;background:rgba(255,255,255,.94);border:1px solid #121A20;border-radius:3px;box-shadow:6px 6px 0 0 {{plate}};font-family:Inter,sans-serif"><div onPointerDown="{{D.panel}}" style="display:flex;align-items:center;justify-content:space-between;height:28px;margin:0 -12px 4px;padding:0 12px;border-bottom:1px solid #DCE2E6;cursor:grab;touch-action:none;user-select:none"><span style="font:500 10.5px JetBrains Mono,monospace;letter-spacing:.18em;color:#56606A">⠿ AJUSTES</span><span style="font:400 10.5px JetBrains Mono,monospace;color:#56606A">arrastrá</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<label for="spd" style="font:500 11px JetBrains Mono,monospace;letter-spacing:.16em;color:#121A20">VELOCIDAD DEL FONDO</label>
+<span style="font:500 13px JetBrains Mono,monospace;color:#121A20">{{dur}} s</span>
+</div>
+<input id="spd" type="range" min="5" max="120" step="1" value="{{dur}}" onChange="{{onSpeed}}" style="width:100%;height:20px;margin:0;accent-color:#121A20;cursor:pointer">
+
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<label for="swsz" style="font:500 11px JetBrains Mono,monospace;letter-spacing:.16em;color:#121A20">TAMAÑO CUADRADITOS</label>
+<span style="font:500 13px JetBrains Mono,monospace;color:#121A20">{{swSize}} px</span>
+</div>
+<input id="swsz" type="range" min="4" max="24" step="1" value="{{swSize}}" onChange="{{onSwSize}}" style="width:100%;height:20px;margin:0;accent-color:#121A20;cursor:pointer">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<label for="swgap" style="font:500 11px JetBrains Mono,monospace;letter-spacing:.16em;color:#121A20">DISTANCIA</label>
+<span style="font:500 13px JetBrains Mono,monospace;color:#121A20">{{swGap}} px</span>
+</div>
+<input id="swgap" type="range" min="0" max="20" step="1" value="{{swGap}}" onChange="{{onSwGap}}" style="width:100%;height:20px;margin:0;accent-color:#121A20;cursor:pointer">
+<div style="display:flex;flex-direction:column;gap:2px;margin-top:6px;padding-top:6px;border-top:1px solid #DCE2E6"><span style="font:500 11px JetBrains Mono,monospace;letter-spacing:.16em;color:#121A20">CENTRO</span><label style="display:flex;align-items:center;gap:8px;min-height:26px;font:400 13px Inter,sans-serif;color:#121A20;cursor:pointer"><input type="checkbox" checked="{{showOut}}" onChange="{{onOut}}" style="width:16px;height:16px;margin:0;accent-color:#121A20">Caja Stations</label><label style="display:flex;align-items:center;gap:8px;min-height:26px;font:400 13px Inter,sans-serif;color:{{arrLabelColor}};cursor:pointer"><input type="checkbox" checked="{{showArr}}" disabled="{{arrDisabled}}" onChange="{{onArr}}" style="width:16px;height:16px;margin:0;accent-color:#121A20">Flechas hacia Stations</label></div><span style="margin-top:6px;font:500 11px JetBrains Mono,monospace;letter-spacing:.16em;color:#121A20">RESET</span><div style="display:flex;gap:6px;margin-top:2px"><button type="button" onClick="{{onResetSizes}}" style="flex:1;height:32px;border:1px solid #B4BEC5;border-radius:3px;background:#FFFFFF;font:500 13px Inter,sans-serif;color:#121A20;cursor:pointer">Tamaños</button><button type="button" onClick="{{onReset}}" style="flex:1;height:32px;border:1px solid #B4BEC5;border-radius:3px;background:#FFFFFF;font:500 13px Inter,sans-serif;color:#121A20;cursor:pointer">Todo</button></div><div style="display:flex;gap:6px;margin-top:6px"><button type="button" onClick="{{onToggle}}" style="flex:1;height:32px;border:1px solid #B4BEC5;border-radius:3px;background:#FFFFFF;font:500 13px Inter,sans-serif;color:#121A20;cursor:pointer">{{toggleLabel}}</button><button type="button" onClick="{{onVals}}" style="flex:1;height:32px;border:1px solid #B4BEC5;border-radius:3px;background:#FFFFFF;font:500 13px Inter,sans-serif;color:#121A20;cursor:pointer">Valores</button></div>
+<sc-if value="{{showVals}}" hint-placeholder-val="{{ false }}"><textarea readonly="" aria-label="Valores actuales" style="margin-top:6px;width:100%;height:110px;box-sizing:border-box;font:400 10.5px/1.4 JetBrains Mono,monospace;color:#121A20;border:1px solid #DCE2E6;border-radius:3px;padding:6px;resize:vertical">{{valsText}}</textarea></sc-if>
+<span class="rz rzp" aria-hidden="true" onPointerDown="{{R.panel}}" onDoubleClick="{{RR.panel}}" title="Doble clic: tamaño original"></span></div></div>
+<main class="flt" style="position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 48px 72px;box-sizing:border-box">
+<div role="group" aria-label="Color de la sombra" style="position:absolute;right:48px;top:44px;transform-origin:100% 0;z-index:3;display:flex;align-items:center;gap:{{swGap}}px;-webkit-text-stroke:0;transform:{{T.sw}};touch-action:none;cursor:grab;padding:4px" onPointerDown="{{D.sw}}">
+<sc-for list="{{swatches}}" as="sw" hint-placeholder-count="4">
+<button class="swb" type="button" onClick="{{sw.pick}}" aria-label="{{sw.label}}" style="width:{{swSize}}px;height:28px;padding:0;border:0;outline:none;background:transparent;display:grid;place-items:center;cursor:pointer"><span style="width:{{swSize}}px;height:{{swSize}}px;border-radius:1.5px;background:{{sw.color}};opacity:.5;transition:opacity .2s"></span></button>
+</sc-for>
+</div>
+<div class="tx" style="position:absolute;right:52px;top:84px;z-index:3;transform:{{T.tag}};transform-origin:100% 0;-webkit-text-stroke:0"><span class="grip" aria-hidden="true" onPointerDown="{{D.tag}}">⠿</span><p contenteditable="true" spellcheck="false" style="margin:0;font:400 11px/1 JetBrains Mono,monospace;letter-spacing:.18em;color:#56606A;white-space:nowrap">this is your platform</p><span class="rz" aria-hidden="true" onPointerDown="{{R.tag}}" onDoubleClick="{{RR.tag}}" title="Doble clic: tamaño original"></span></div>
+<div class="free" style="position:relative;height:384px">
+<div class="tx" style="position:absolute;left:0;top:40px;transform:{{T.logo}};transform-origin:0 0"><span class="grip" aria-hidden="true" onPointerDown="{{D.logo}}">⠿</span><div style="display:flex;align-items:center;gap:14px">
+<svg width="36" height="33" viewBox="0 0 40 37" role="img" aria-label="Logo de Intelligence Layers" style="flex:none"><path d="M20 16.5 L40 26.5 L20 36.5 L0 26.5 Z" fill="#EBB0D8"></path><path d="M20 11 L40 21 L20 31 L0 21 Z" fill="#C4B2E6"></path><path d="M20 5.5 L40 15.5 L20 25.5 L0 15.5 Z" fill="#96C5EB"></path><path d="M20 0 L40 10 L20 20 L0 10 Z" fill="#121A20"></path></svg>
+<span contenteditable="true" spellcheck="false" style="font:400 24px/1 Inter,sans-serif;letter-spacing:-.01em;color:#121A20">Intelligence Layers</span>
+</div><span class="rz" aria-hidden="true" onPointerDown="{{R.logo}}" onDoubleClick="{{RR.logo}}" title="Doble clic: tamaño original"></span></div>
+<div class="tx" style="position:absolute;left:0;top:117px;transform:{{T.eyebrow}};transform-origin:0 0"><span class="grip" aria-hidden="true" onPointerDown="{{D.eyebrow}}">⠿</span><p contenteditable="true" spellcheck="false" style="margin:0;font:400 13px/20px JetBrains Mono,monospace;letter-spacing:.22em;color:#37414A">HOW IT WORKS</p><span class="rz" aria-hidden="true" onPointerDown="{{R.eyebrow}}" onDoubleClick="{{RR.eyebrow}}" title="Doble clic: tamaño original"></span></div>
+<div class="tx" style="position:absolute;left:0;top:151px;transform:{{T.title}};transform-origin:0 0"><span class="grip" aria-hidden="true" onPointerDown="{{D.title}}">⠿</span><h1 contenteditable="true" spellcheck="false" style="margin:0;font-weight:300;font-size:30px;line-height:1.1;letter-spacing:-.015em">Build the intelligence your company will run on.</h1><span class="rz" aria-hidden="true" onPointerDown="{{R.title}}" onDoubleClick="{{RR.title}}" title="Doble clic: tamaño original"></span></div>
+<div class="tx" style="position:absolute;left:0;top:198px;width:860px;max-width:100%;transform:{{T.sub}};transform-origin:0 0"><span class="grip" aria-hidden="true" onPointerDown="{{D.sub}}">⠿</span><p contenteditable="true" spellcheck="false" style="margin:0;font-size:17px;line-height:1.55;color:#37414A">One intelligence layer your company owns. Redesign operations around AI; every operation builds proprietary intelligence.</p><span class="rz" aria-hidden="true" onPointerDown="{{R.sub}}" onDoubleClick="{{RR.sub}}" title="Doble clic: tamaño original"></span></div>
+<div class="tx" style="position:absolute;left:0;top:268px;transform:{{T.pillars}};transform-origin:0 0"><span class="grip" aria-hidden="true" onPointerDown="{{D.pillars}}">⠿</span><p contenteditable="true" spellcheck="false" style="margin:0;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline"><span style="display:inline-flex;gap:8px;align-items:baseline"><span style="font:500 11px JetBrains Mono,monospace;letter-spacing:.14em;color:#56606A">01</span><span style="font:400 14px Inter,sans-serif;color:#121A20">Redesign how you operate</span></span><span style="display:inline-flex;gap:8px;align-items:baseline"><span style="font:500 11px JetBrains Mono,monospace;letter-spacing:.14em;color:#56606A">02</span><span style="font:400 14px Inter,sans-serif;color:#121A20">One owned layer</span></span><span style="display:inline-flex;gap:8px;align-items:baseline"><span style="font:500 11px JetBrains Mono,monospace;letter-spacing:.14em;color:#56606A">03</span><span style="font:400 14px Inter,sans-serif;color:#121A20">Proprietary intelligence</span></span></p><span class="rz" aria-hidden="true" onPointerDown="{{R.pillars}}" onDoubleClick="{{RR.pillars}}" title="Doble clic: tamaño original"></span></div>
+<div class="founder-wrap" style="position:absolute;left:0;top:322px;z-index:2">
+<div class="founder-halo" aria-hidden="true"></div>
+<a class="founder-cta" href="https://wa.me/__FOUNDER_PHONE__" target="_blank" rel="noopener">Hablar con founder<span class="ar" aria-hidden="true">→</span></a>
+</div>
+</div>
+<section>
+<div ref="{{stageRef}}" style="position:relative;width:100%;height:{{stageH}}px;margin-top:14px;-webkit-text-stroke:0">
+<div style="position:absolute;left:0;top:0;width:1200px;height:540px;transform:scale({{k}});transform-origin:0 0">
+<svg width="1200" height="540" viewBox="0 0 1200 540" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none"><defs><marker id="aq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#121A20"></path></marker><marker id="gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B4BEC5"></path></marker></defs><path d="{{C.a}}" fill="none" stroke="#B4BEC5" marker-end="url(#gr)"></path><path d="{{C.b}}" fill="none" stroke="#B4BEC5" marker-end="url(#gr)"></path><path d="{{C.c}}" fill="none" stroke="#B4BEC5" marker-end="url(#gr)"></path><path d="{{C.d}}" fill="none" stroke="#B4BEC5" marker-end="url(#gr)"></path><path d="{{C.back}}" style="display:{{arrDisp}}" fill="none" stroke="#121A20" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#aq)"></path><path d="{{C.post}}" style="display:{{arrDisp}}" fill="none" stroke="#121A20" stroke-width="1.2" marker-end="url(#aq)"></path><text x="{{C.px}}" y="{{C.py}}" style="display:{{arrDisp}};font:400 10.5px 'JetBrains Mono',monospace;letter-spacing:.14em;fill:#121A20;paint-order:stroke;stroke:#FAFBFC;stroke-width:7px;stroke-linejoin:round">DEPLOY</text></svg>
+<div class="it" style="width:432px;height:452px;transform:{{T.zone}};border:1px dashed #96C5EB;border-radius:3px;box-sizing:border-box" onPointerDown="{{D.zone}}"><p style="position:absolute;left:18px;top:14px;margin:0;font:400 10.5px JetBrains Mono,monospace;letter-spacing:.14em;color:#56606A">YOUR COMPANY TODAY</p><div style="position:absolute;left:16px;top:48px;width:400px;height:88px;background:#FFFFFF;border:1px solid #DCE2E6;border-radius:3px;box-sizing:border-box;overflow:visible"><span style="position:absolute;left:0;top:0;bottom:0;width:5px;background:#96C5EB"></span><div style="padding:12px 20px 0 20px"><p style="margin:0;font:400 17px/20px Inter,sans-serif;color:#121A20">Enterprise systems</p><p style="margin:4px 0 0;font:400 12.2px/16px Inter,sans-serif;color:#37414A;white-space:nowrap">the systems you already run · connected, not replaced</p><div style="display:flex;justify-content:space-between;margin-top:9px;font:400 10.5px/14px JetBrains Mono,monospace;letter-spacing:.14em"><span style="color:#121A20">systems</span><span style="color:#56606A">CONNECT</span></div></div></div><div style="position:absolute;left:16px;top:144px;width:400px;height:88px;background:#FFFFFF;border:1px solid #DCE2E6;border-radius:3px;box-sizing:border-box;overflow:visible"><span style="position:absolute;left:0;top:0;bottom:0;width:5px;background:#C4B2E6"></span><div style="padding:12px 20px 0 20px"><p style="margin:0;font:400 17px/20px Inter,sans-serif;color:#121A20">Company data</p><p style="margin:4px 0 0;font:400 12.2px/16px Inter,sans-serif;color:#37414A;white-space:nowrap">documents, records and operational history</p><div style="display:flex;justify-content:space-between;margin-top:9px;font:400 10.5px/14px JetBrains Mono,monospace;letter-spacing:.14em"><span style="color:#121A20">data</span><span style="color:#56606A">OWNED</span></div></div></div><div style="position:absolute;left:16px;top:240px;width:400px;height:88px;background:#FFFFFF;border:1px solid #DCE2E6;border-radius:3px;box-sizing:border-box;overflow:visible"><span style="position:absolute;left:0;top:0;bottom:0;width:5px;background:#EBB0D8"></span><div style="padding:12px 20px 0 20px"><p style="margin:0;font:400 17px/20px Inter,sans-serif;color:#121A20">AI models</p><p style="margin:4px 0 0;font:400 12.2px/16px Inter,sans-serif;color:#37414A;white-space:nowrap">frontier and open models · swap them anytime</p><div style="display:flex;justify-content:space-between;margin-top:9px;font:400 10.5px/14px JetBrains Mono,monospace;letter-spacing:.14em"><span style="color:#121A20">models</span><span style="color:#56606A">CHOOSE</span></div></div></div><div style="position:absolute;left:16px;top:336px;width:400px;height:88px;background:#FFFFFF;border:1px solid #DCE2E6;border-radius:3px;box-sizing:border-box;overflow:visible"><span style="position:absolute;left:0;top:0;bottom:0;width:5px;background:#121A20"></span><div style="padding:12px 20px 0 20px"><p style="margin:0;font:400 17px/20px Inter,sans-serif;color:#121A20">People</p><p style="margin:4px 0 0;font:400 12.2px/16px Inter,sans-serif;color:#37414A;white-space:nowrap">experts and human decisions stay in the loop</p><div style="display:flex;justify-content:space-between;margin-top:9px;font:400 10.5px/14px JetBrains Mono,monospace;letter-spacing:.14em"><span style="color:#121A20">people</span><span style="color:#56606A">IN THE LOOP</span></div></div></div><span class="rz" aria-hidden="true" onPointerDown="{{R.zone}}" onDoubleClick="{{RR.zone}}" title="Doble clic: tamaño original"></span></div>
+
+
+
+
+<div class="it" style="width:300px;height:376px;transform:{{T.prog}};background:#FFFFFF;border:1.2px solid #121A20;border-radius:3px;box-sizing:border-box;box-shadow:5px 5px 0 0 {{plate}}" onPointerDown="{{D.prog}}"><p style="position:absolute;left:20px;top:20px;margin:0;font:400 10.5px JetBrains Mono,monospace;letter-spacing:.14em;color:#121A20">INTELLIGENCE LAYER · YOURS</p><p style="position:absolute;left:20px;top:42px;margin:0;font:400 17px/20px Inter,sans-serif;color:#121A20">One owned layer</p><span style="position:absolute;left:20px;right:20px;top:72px;height:1px;background:#DCE2E6"></span><div style="position:absolute;left:8px;top:87px;display:flex;align-items:center;gap:8px;height:20px"><span style="width:8px;height:10px;background:#96C5EB"></span><span style="font:400 12.5px JetBrains Mono,monospace;color:#121A20">A · systems</span></div><div style="position:absolute;left:8px;top:117px;display:flex;align-items:center;gap:8px;height:20px"><span style="width:8px;height:10px;background:#C4B2E6"></span><span style="font:400 12.5px JetBrains Mono,monospace;color:#37414A">B · data</span></div><div style="position:absolute;left:8px;top:147px;display:flex;align-items:center;gap:8px;height:20px"><span style="width:8px;height:10px;background:#EBB0D8"></span><span style="font:400 12.5px JetBrains Mono,monospace;color:#37414A">C · models</span></div><div style="position:absolute;left:8px;top:177px;display:flex;align-items:center;gap:8px;height:20px"><span style="width:8px;height:10px;background:#121A20"></span><span style="font:400 12.5px JetBrains Mono,monospace;color:#37414A">D · people</span></div><div style="position:absolute;left:20px;top:214px;width:260px;height:146px;box-sizing:border-box;padding:20px 18px;background:#EAF0F2;border-radius:3px"><p style="margin:0;font:400 10.5px JetBrains Mono,monospace;letter-spacing:.14em;color:#56606A">LEARNS</p><p style="margin:14px 0 0;font:400 17px/20px Inter,sans-serif;color:#121A20">Proprietary intelligence</p><p style="margin:8px 0 0;font:400 12.5px/22px Inter,sans-serif;color:#37414A">evals · benchmarks · models<br>trained on your operations</p></div><span class="rz" aria-hidden="true" onPointerDown="{{R.prog}}" onDoubleClick="{{RR.prog}}" title="Doble clic: tamaño original"></span></div>
+<div class="it" style="width:236px;height:376px;transform:{{T.out}};display:{{outDisp}};background:#FFFFFF;border:1.2px solid #121A20;border-radius:3px;box-sizing:border-box;box-shadow:5px 5px 0 0 {{plate}}" onPointerDown="{{D.out}}"><p style="position:absolute;left:20px;top:20px;margin:0;font:400 10.5px JetBrains Mono,monospace;letter-spacing:.14em;color:#121A20">STATIONS · OUTCOMES</p><div style="position:absolute;left:20px;top:44px;width:196px;height:64px;box-sizing:border-box;padding:12px 16px;background:#EAF0F2;border-radius:3px"><p style="margin:0;font:400 17px/20px Inter,sans-serif;color:#121A20">Stations</p><p style="margin:4px 0 0;font:400 12.2px/16px Inter,sans-serif;color:#37414A;white-space:nowrap">the outcome defines each one</p></div><p style="position:absolute;left:20px;top:124px;margin:0;font:400 10.5px JetBrains Mono,monospace;letter-spacing:.14em;color:#56606A">MODULAR · SCALE ACROSS</p><div style="position:absolute;left:20px;top:146px;width:196px;height:38px;box-sizing:border-box;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:#121A20;border-radius:3px"><span style="font:400 15px JetBrains Mono,monospace;color:#F2F5F7">medical audit</span><span style="font:400 12.5px Inter,sans-serif;color:#B7BDC1">→</span></div><div style="position:absolute;left:20px;top:192px;width:196px;height:38px;box-sizing:border-box;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:#121A20;border-radius:3px"><span style="font:400 15px JetBrains Mono,monospace;color:#F2F5F7">credit</span><span style="font:400 12.5px Inter,sans-serif;color:#B7BDC1">→</span></div><div style="position:absolute;left:20px;top:238px;width:196px;height:38px;box-sizing:border-box;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:#121A20;border-radius:3px"><span style="font:400 15px JetBrains Mono,monospace;color:#F2F5F7">invoices</span><span style="font:400 12.5px Inter,sans-serif;color:#B7BDC1">→</span></div><div style="position:absolute;left:20px;top:284px;width:196px;height:38px;box-sizing:border-box;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:#121A20;border-radius:3px"><span style="font:400 15px JetBrains Mono,monospace;color:#F2F5F7">documents</span><span style="font:400 12.5px Inter,sans-serif;color:#B7BDC1">→</span></div><div style="position:absolute;left:20px;top:334px;width:196px;height:30px;box-sizing:border-box;padding:0 16px;background:#EAF0F2;border-radius:3px;font:400 12.5px/30px Inter,sans-serif;color:#37414A">experience flows back ↺</div><span class="rz" aria-hidden="true" onPointerDown="{{R.out}}" onDoubleClick="{{RR.out}}" title="Doble clic: tamaño original"></span></div>
+</div>
+</div>
+<div class="tx" style="position:relative;margin-top:36px;max-width:760px;transform:{{T.alpha}};transform-origin:0 0"><span class="grip" aria-hidden="true" onPointerDown="{{D.alpha}}">⠿</span><p contenteditable="true" spellcheck="false" style="margin:0;font:500 11px/1 JetBrains Mono,monospace;letter-spacing:.18em;color:#56606A">OWN THE LAYER · CHOOSE THE COMPONENTS</p><p contenteditable="true" spellcheck="false" style="margin:12px 0 0;font:300 24px/1.25 Inter,sans-serif;letter-spacing:-.01em;color:#121A20">The proprietary intelligence you build becomes your long-term competitive advantage.</p><span class="rz" aria-hidden="true" onPointerDown="{{R.alpha}}" onDoubleClick="{{RR.alpha}}" title="Doble clic: tamaño original"></span></div>
+</section>
+</main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;motion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Movimiento&quot;},&quot;speed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:15,&quot;max&quot;:120,&quot;step&quot;:5,&quot;unit&quot;:&quot;s&quot;,&quot;default&quot;:25,&quot;section&quot;:&quot;Movimiento&quot;},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:960}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.BASE = { zone: 432, a: 400, b: 400, c: 400, d: 400, prog: 300, out: 236, panel: 240, tag: 170, sw: 60, logo: 250, eyebrow: 140, title: 560, sub: 860, pillars: 560, alpha: 760 };
+    this.SCREEN = { panel: 1, tag: 1, sw: 1, logo: 1, eyebrow: 1, title: 1, sub: 1, pillars: 1, alpha: 1 };
+    this.state = { speed: props.speed ?? 25, motion: props.motion ?? true, plate: '#96C5EB', swSize: 9, swGap: 3, k: 0.953, showVals: false, showOut: true, showArr: true, pos: this.initPos() };
+    this.onMove = (e) => {
+      const d = this.drag; if (!d) return;
+      let dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true;
+      if (!d.moved) return;
+      if (!this.SCREEN[d.key]) { dx /= this.state.k; dy /= this.state.k; }
+      const o = d.o; let n;
+      if (d.mode === 'move') n = { ...o, x: o.x + dx, y: o.y + dy };
+      else {
+        const W = this.BASE[d.key];
+        const grow = d.key === 'panel' ? -dx : dx;
+        n = { ...o, s: Math.min(3, Math.max(0.4, (W * o.s + grow) / W)) };
+      }
+      this.setState({ pos: { ...this.state.pos, [d.key]: n } });
+    };
+    this.onUp = () => {
+      if (this.drag && this.drag.moved) { this.justDragged = true; setTimeout(() => { this.justDragged = false; }, 0); }
+      this.drag = null;
+      window.removeEventListener('pointermove', this.onMove);
+      window.removeEventListener('pointerup', this.onUp);
+      window.removeEventListener('pointercancel', this.onUp);
+    };
+    this.stageRef = (el) => {
+      if (this.ro) { this.ro.disconnect(); this.ro = null; }
+      if (el && typeof ResizeObserver !== 'undefined') {
+        this.ro = new ResizeObserver(() => {
+          const k = el.clientWidth / 1200;
+          if (k > 0 && Math.abs(k - this.state.k) > 0.001) this.setState({ k });
+        });
+        this.ro.observe(el);
+      }
+    };
+  }
+  initPos() {
+    return {
+      zone: { x: 8, y: 56, s: 1 },
+      prog: { x: 560, y: 104, s: 1 }, out: { x: 950, y: 104, s: 1 },
+      panel: { x: 0, y: 0, s: 1 }, tag: { x: 0, y: 0, s: 1 }, sw: { x: 0, y: 0, s: 1 },
+      logo: { x: 0, y: 0, s: 1 }, eyebrow: { x: 0, y: 0, s: 1 }, title: { x: 0, y: 0, s: 1 }, sub: { x: 0, y: 0, s: 1 }, pillars: { x: 0, y: 0, s: 1 }, alpha: { x: 0, y: 0, s: 1 }
+    };
+  }
+  start(e, key, mode) {
+    if (e.button > 0) return;
+    e.stopPropagation();
+    this.drag = { key, mode, x: e.clientX, y: e.clientY, o: { ...this.state.pos[key] }, moved: false };
+    window.addEventListener('pointermove', this.onMove);
+    window.addEventListener('pointerup', this.onUp);
+    window.addEventListener('pointercancel', this.onUp);
+  }
+  componentWillUnmount() {
+    this.onUp();
+    if (this.ro) this.ro.disconnect();
+  }
+  renderVals() {
+    const P = this.state.pos;
+    const r = (v) => Math.round(v * 10) / 10;
+    const T = {}, D = {}, R = {}, RR = {};
+    Object.keys(P).forEach((key) => {
+      const q = P[key];
+      T[key] = 'translate(' + r(q.x) + 'px,' + r(q.y) + 'px) scale(' + Math.round(q.s * 1000) / 1000 + ')';
+      D[key] = (e) => this.start(e, key, 'move');
+      R[key] = (e) => this.start(e, key, 'resize');
+      RR[key] = () => this.setState({ pos: { ...this.state.pos, [key]: { ...this.state.pos[key], s: 1 } } });
+    });
+    const pr = P.prog, ou = P.out;
+    const C = {};
+    ['a', 'b', 'c', 'd'].forEach((key, i) => {
+      const z = P.zone;
+      const sx = z.x + 416 * z.s, sy = z.y + (92 + 96 * i) * z.s, ex = pr.x - 4, ey = pr.y + (97 + 30 * i) * pr.s;
+      C[key] = 'M' + r(sx) + ' ' + r(sy) + ' C ' + r(sx + 76) + ' ' + r(sy) + ', ' + r(ex - 66) + ' ' + r(ey) + ', ' + r(ex) + ' ' + r(ey);
+    });
+    const px = pr.x + 300 * pr.s, py = pr.y + 188 * pr.s, qx = ou.x - 6, qy = ou.y + 188 * ou.s;
+    C.post = 'M' + r(px) + ' ' + r(py) + ' C ' + r(px + 40) + ' ' + r(py) + ', ' + r(qx - 40) + ' ' + r(qy) + ', ' + r(qx) + ' ' + r(qy);
+    C.px = r(px + 10); C.py = r(py - 10);
+    const bx = ou.x + 118 * ou.s, by = ou.y + 376 * ou.s + 6, tx = pr.x + 150 * pr.s, ty = pr.y + 376 * pr.s + 8;
+    const low = Math.max(by, ty) + 60;
+    C.back = 'M' + r(bx) + ' ' + r(by) + ' C ' + r(bx) + ' ' + r(low) + ', ' + r(tx) + ' ' + r(low) + ', ' + r(tx) + ' ' + r(ty);
+    const cols = [['#121A20', 'Negro'], ['#96C5EB', 'Celeste'], ['#C4B2E6', 'Lila'], ['#EBB0D8', 'Rosa']];
+    const plate = this.state.plate;
+    const on = this.state.motion;
+    const vals = { speed: this.state.speed, swSize: this.state.swSize, swGap: this.state.swGap, plate: plate, stations: this.state.showOut, arrows: this.state.showArr, pos: {} };
+    Object.keys(P).forEach((key) => { vals.pos[key] = { x: Math.round(P[key].x), y: Math.round(P[key].y), s: Math.round(P[key].s * 100) / 100 }; });
+    return {
+      dur: this.state.speed,
+      pausedCls: on ? '' : 'paused',
+      toggleLabel: on ? 'Pausar' : 'Seguir',
+      onSpeed: (e) => this.setState({ speed: Number(e.target.value) }),
+      onToggle: () => this.setState({ motion: !on }),
+      onReset: () => this.setState({ pos: this.initPos() }),
+      onResetSizes: () => {
+        const n = {};
+        Object.keys(this.state.pos).forEach((key) => { n[key] = { ...this.state.pos[key], s: 1 }; });
+        this.setState({ pos: n });
+      },
+      RR,
+      onVals: () => this.setState({ showVals: !this.state.showVals }),
+      showVals: this.state.showVals,
+      valsText: JSON.stringify(vals),
+      showOut: this.state.showOut,
+      showArr: this.state.showArr,
+      arrDisabled: !this.state.showOut,
+      arrLabelColor: this.state.showOut ? '#121A20' : '#8A949C',
+      outDisp: this.state.showOut ? 'block' : 'none',
+      arrDisp: (this.state.showOut && this.state.showArr) ? 'inline' : 'none',
+      onOut: () => this.setState({ showOut: !this.state.showOut }),
+      onArr: () => this.setState({ showArr: !this.state.showArr }),
+      plate, T, D, R, C,
+      k: Math.round(this.state.k * 10000) / 10000,
+      stageH: Math.round(540 * this.state.k),
+      stageRef: this.stageRef,
+      swSize: this.state.swSize,
+      swGap: this.state.swGap,
+      onSwSize: (e) => this.setState({ swSize: Number(e.target.value) }),
+      onSwGap: (e) => this.setState({ swGap: Number(e.target.value) }),
+      swatches: cols.map(([color, name]) => ({
+        color,
+        label: 'Sombra ' + name.toLowerCase(),
+        pick: () => { if (!this.justDragged) this.setState({ plate: color }); }
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>
