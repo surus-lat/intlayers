@@ -11,6 +11,10 @@ Página de Intelligence Layers (by SURUS): el pipeline hacia /triage como ejempl
 
 - `design/TC-*.dc.html`: cuatro direcciones nuevas para el Training Center, una por página del canvas: A · Territory, B · Organism, C · School, D · Lab.
 
+- `design/TC-Lab.dc.html`: dirección D elegida, con selector de tareas (dominio Medical fijo).
+- `design/TC-Explore.dc.html`: exploración en abanico (E).
+- `design/TC-F*.dc.html`: segunda iteración a partir de la D: F1 Overview, F2 Trajectory, F3 Contexts, F4 In training.
+
 ## Estado
 
 En diseño. El panel flotante de ajustes (velocidad del fondo, cuadraditos de color, mostrar u ocultar Stations, reset) es una herramienta de exploración y se saca cuando se fijen los valores.

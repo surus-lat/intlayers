@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Training Center · Contexts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#37414A}a:hover{color:#121A20}
+.mono{font-family:"JetBrains Mono",monospace}
+.k{font:500 10.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.16em;color:#56606A;text-transform:uppercase}
+.live{animation:blink 2s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:3px;font:400 12.5px Inter,sans-serif}
+.chip:focus-visible{outline:2px solid #121A20;outline-offset:3px}
+.tk{all:unset;cursor:pointer;font:500 10.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;padding:6px 0;border-bottom:1.5px solid transparent}
+.tk:focus-visible{outline:2px solid #121A20;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;overflow:hidden;box-sizing:border-box;background-color:#FAFBFC;background-image:radial-gradient(rgba(18,26,32,.12) 1px,transparent 1.2px);background-size:24px 24px;color:#121A20;font:400 14px/1.45 Inter,sans-serif;-webkit-font-smoothing:antialiased">
+<header style="display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;padding:14px 32px;border-bottom:1px solid #DCE2E6;background:rgba(255,255,255,.9)"><div style="display:flex;align-items:center;gap:10px"><svg width="24" height="22" viewBox="0 0 40 37" role="img" aria-label="Intelligence Layers"><path d="M20 16.5 L40 26.5 L20 36.5 L0 26.5 Z" fill="#EBB0D8"></path><path d="M20 11 L40 21 L20 31 L0 21 Z" fill="#C4B2E6"></path><path d="M20 5.5 L40 15.5 L20 25.5 L0 15.5 Z" fill="#96C5EB"></path><path d="M20 0 L40 10 L20 20 L0 10 Z" fill="#121A20"></path></svg><span style="font:400 16px Inter,sans-serif">Intelligence Layers</span></div><span style="width:1px;height:20px;background:#B4BEC5"></span><div style="display:flex;flex-direction:column"><span class="k">Training Center · Valdor Group</span><span style="font:500 14px Inter,sans-serif">F3 · Contexts</span></div><span class="mono" style="margin-left:auto;font-size:11.5px;color:#37414A;padding:5px 9px;border:1px solid #DCE2E6;border-radius:3px;background:#FFFFFF">Compared only with Amazon Bedrock</span><span class="k" style="padding:4px 8px;border:1px dashed #B4BEC5;border-radius:3px">Demo · sample data</span></header>
+<div style="display:flex;flex-direction:column;gap:6px;padding:26px 40px 0"><nav aria-label="Task" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;border-bottom:1px solid #DCE2E6;align-self:flex-start"><span class="k" style="color:#121A20;padding:6px 0">Medical ·</span><sc-for list="{{tasks}}" as="t" hint-placeholder-count="4"><button class="tk" type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="color:{{t.fg}};border-bottom-color:{{t.bd}}">{{t.short}}</button></sc-for></nav><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px"><h1 style="margin:8px 0 0;font:300 32px/1.1 Inter,sans-serif;letter-spacing:-.02em">Where exactly you win.</h1><p style="margin:0;max-width:560px;font-size:14.5px;color:#37414A">Inside one outcome, every context Valdor sees in real operations. Each cell is one Bedrock model, measured on Valdor's own cases. No averages hiding the hard cases.</p></div><div style="display:flex;gap:40px;margin-top:18px;align-items:flex-start"><div style="flex:1;background:#FFFFFF;border:1px solid #121A20;border-radius:3px;box-shadow:6px 6px 0 0 #96C5EB;padding:20px 24px;display:flex;flex-direction:column"><div style="display:grid;grid-template-columns:260px repeat(6,minmax(0,1fr));gap:8px;padding-bottom:10px;border-bottom:1px solid #DCE2E6"><span class="k">Context · vs.</span><span class="mono" style="font-size:11px;color:#37414A;text-align:center">Claude</span><span class="mono" style="font-size:11px;color:#37414A;text-align:center">Llama</span><span class="mono" style="font-size:11px;color:#37414A;text-align:center">Mistral</span><span class="mono" style="font-size:11px;color:#37414A;text-align:center">Nova</span><span class="mono" style="font-size:11px;color:#37414A;text-align:center">Qwen</span><span class="mono" style="font-size:11px;color:#37414A;text-align:center">DeepSeek</span></div><sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:260px repeat(6,minmax(0,1fr));gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid #EEF2F4"><span style="font-size:14px">{{r.name}}</span><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="6"><span style="display:flex;justify-content:center"><span title="{{c.t}}" style="width:18px;height:18px;border-radius:3px;box-sizing:border-box;border:1.5px solid #121A20;background:{{c.bg}}"></span></span></sc-for></div></sc-for></div><aside style="width:300px;flex:none;display:flex;flex-direction:column;gap:16px"><div style="display:flex;flex-direction:column;gap:8px"><span style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:14px;height:14px;flex:none;background:#121A20;border-radius:3px"></span>Valdor wins</span><span style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:14px;height:14px;flex:none;background:linear-gradient(135deg,#121A20 50%,#FFFFFF 50%);border:1.5px solid #121A20;border-radius:3px;box-sizing:border-box"></span>Too close to call</span><span style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:14px;height:14px;flex:none;border:1.5px solid #121A20;border-radius:3px;box-sizing:border-box"></span>The Bedrock model wins</span></div><div style="padding:14px;background:#121A20;color:#F2F5F7;border-radius:3px;display:flex;flex-direction:column;gap:6px"><span class="k" style="color:#B7BDC1">Read it like this</span><span style="font-size:14px">{{insight}}</span></div></aside></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.D = {
+ triage: [['Adult calls', 'WWWWWW'], ['Pediatric calls', 'WWWWWT'], ['After hours', 'WWTWWW'], ['Poor audio', 'TWWWTW'], ['Regional accents', 'WWWWWW'], ['Caller is not the patient', 'LTWWLT']],
+ audit: [['Outpatient claims', 'WWWWWW'], ['Surgery claims', 'TWWWTW'], ['Missing authorization', 'WWWWWW'], ['Out-of-network', 'LTWTLT'], ['Resubmissions', 'WWWWWW']],
+ coding: [['Primary diagnosis', 'TWWWTT'], ['Secondary diagnoses', 'LTWTLL'], ['Procedures', 'LTTTLL'], ['Abbreviations in notes', 'WWWWWW']],
+ intake: [['Phone requests', 'WWWWWW'], ['WhatsApp requests', 'WWWWWT'], ['Return trips', 'WWWWWW'], ['Urgent transfers', 'TWWWTW'], ['Incomplete addresses', 'WWWWWW']]
+}; this.state = { task: 'triage' }; }
+  renderVals() {
+    const rows = this.D[this.state.task];
+    const R = ["Claude", "Llama", "Mistral", "Nova", "Qwen", "DeepSeek"];
+    const lost = [];
+    rows.forEach((r) => r[1].split('').forEach((ch, i) => { if (ch === 'L') lost.push(r[0].toLowerCase() + ' vs. ' + R[i]); }));
+    return {
+      rows: rows.map((r) => ({ name: r[0], cells: r[1].split('').map((ch, i) => ({ bg: ch === 'W' ? '#121A20' : ch === 'T' ? 'linear-gradient(135deg,#121A20 50%,#FFFFFF 50%)' : '#FFFFFF', t: (ch === 'W' ? 'Valdor wins vs. ' : ch === 'T' ? 'Too close vs. ' : 'Loses to ') + R[i] })) })),
+      insight: lost.length ? 'Still losing on ' + lost.slice(0, 2).join(' and ') + '. That is where training goes next.' : 'Valdor wins in every context. Nothing on Bedrock is close.',
+      tasks: [['triage','Triage'],['audit','Claim audit'],['coding','Coding'],['intake','Transport intake']].map(([id, short]) => ({ short, on: id === this.state.task ? 'true' : 'false', fg: id === this.state.task ? '#121A20' : '#56606A', bd: id === this.state.task ? '#121A20' : 'transparent', pick: () => this.setState({ task: id }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

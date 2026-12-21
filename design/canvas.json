@@ -67,6 +67,51 @@
       "title": "Training Center · D · Lab",
       "is_interactive": true,
       "page": "tcD"
+    },
+    "TC-Explore.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Training Center · E · Explore",
+      "is_interactive": true,
+      "page": "tcE"
+    },
+    "TC-F1-Overview.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Training Center · F1 · Overview",
+      "is_interactive": true,
+      "page": "tcF1"
+    },
+    "TC-F2-Trajectory.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Training Center · F2 · Trajectory",
+      "is_interactive": true,
+      "page": "tcF2"
+    },
+    "TC-F3-Contexts.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Training Center · F3 · Contexts",
+      "is_interactive": true,
+      "page": "tcF3"
+    },
+    "TC-F4-Training.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Training Center · F4 · In training",
+      "is_interactive": true,
+      "page": "tcF4"
     }
   },
   "createdOnFiles": {
@@ -85,7 +130,12 @@
     "TC-Territory.dc.html",
     "TC-Organism.dc.html",
     "TC-School.dc.html",
-    "TC-Lab.dc.html"
+    "TC-Lab.dc.html",
+    "TC-Explore.dc.html",
+    "TC-F1-Overview.dc.html",
+    "TC-F2-Trajectory.dc.html",
+    "TC-F3-Contexts.dc.html",
+    "TC-F4-Training.dc.html"
   ],
   "pages": [
     {
@@ -107,6 +157,26 @@
     {
       "id": "tcD",
       "name": "Training · D · Lab"
+    },
+    {
+      "id": "tcE",
+      "name": "Training · E · Explore"
+    },
+    {
+      "id": "tcF1",
+      "name": "Training · F1 · Overview"
+    },
+    {
+      "id": "tcF2",
+      "name": "Training · F2 · Trajectory"
+    },
+    {
+      "id": "tcF3",
+      "name": "Training · F3 · Contexts"
+    },
+    {
+      "id": "tcF4",
+      "name": "Training · F4 · In training"
     }
   ],
   "title": "IHSA · /triage fondo infinito"

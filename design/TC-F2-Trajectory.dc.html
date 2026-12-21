@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Training Center · Trajectory</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#37414A}a:hover{color:#121A20}
+.mono{font-family:"JetBrains Mono",monospace}
+.k{font:500 10.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.16em;color:#56606A;text-transform:uppercase}
+.live{animation:blink 2s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:3px;font:400 12.5px Inter,sans-serif}
+.chip:focus-visible{outline:2px solid #121A20;outline-offset:3px}
+.tk{all:unset;cursor:pointer;font:500 10.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;padding:6px 0;border-bottom:1.5px solid transparent}
+.tk:focus-visible{outline:2px solid #121A20;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;overflow:hidden;box-sizing:border-box;background-color:#FAFBFC;background-image:radial-gradient(rgba(18,26,32,.12) 1px,transparent 1.2px);background-size:24px 24px;color:#121A20;font:400 14px/1.45 Inter,sans-serif;-webkit-font-smoothing:antialiased">
+<header style="display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;padding:14px 32px;border-bottom:1px solid #DCE2E6;background:rgba(255,255,255,.9)"><div style="display:flex;align-items:center;gap:10px"><svg width="24" height="22" viewBox="0 0 40 37" role="img" aria-label="Intelligence Layers"><path d="M20 16.5 L40 26.5 L20 36.5 L0 26.5 Z" fill="#EBB0D8"></path><path d="M20 11 L40 21 L20 31 L0 21 Z" fill="#C4B2E6"></path><path d="M20 5.5 L40 15.5 L20 25.5 L0 15.5 Z" fill="#96C5EB"></path><path d="M20 0 L40 10 L20 20 L0 10 Z" fill="#121A20"></path></svg><span style="font:400 16px Inter,sans-serif">Intelligence Layers</span></div><span style="width:1px;height:20px;background:#B4BEC5"></span><div style="display:flex;flex-direction:column"><span class="k">Training Center · Valdor Group</span><span style="font:500 14px Inter,sans-serif">F2 · Trajectory</span></div><span class="mono" style="margin-left:auto;font-size:11.5px;color:#37414A;padding:5px 9px;border:1px solid #DCE2E6;border-radius:3px;background:#FFFFFF">Compared only with Amazon Bedrock</span><span class="k" style="padding:4px 8px;border:1px dashed #B4BEC5;border-radius:3px">Demo · sample data</span></header>
+<div style="display:flex;flex-direction:column;gap:6px;padding:26px 40px 0"><nav aria-label="Task" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;border-bottom:1px solid #DCE2E6;align-self:flex-start"><span class="k" style="color:#121A20;padding:6px 0">Medical ·</span><sc-for list="{{tasks}}" as="t" hint-placeholder-count="4"><button class="tk" type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="color:{{t.fg}};border-bottom-color:{{t.bd}}">{{t.short}}</button></sc-for></nav><div style="display:flex;gap:40px;align-items:flex-start;margin-top:10px"><div style="position:relative;width:900px;height:600px;flex:none"><svg width="900" height="600" viewBox="0 0 900 600" role="img" aria-label="How Valdor and Bedrock moved over the year" style="position:absolute;left:0;top:0"><path d="{{oldFront}}" fill="none" stroke="#B4BEC5" stroke-width="1.5" stroke-dasharray="3 6"></path><path d="{{front}}" fill="none" stroke="#56606A" stroke-width="2" stroke-dasharray="7 6" style="transition:d .8s"></path><path d="{{trail}}" fill="none" stroke="#121A20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><line x1="40" y1="580" x2="880" y2="580" stroke="#B4BEC5"></line><line x1="40" y1="20" x2="40" y2="580" stroke="#B4BEC5"></line><text x="880" y="598" text-anchor="end" style="font:400 12px Inter,sans-serif;fill:#56606A">cheaper to run →</text><text x="30" y="24" text-anchor="end" transform="rotate(-90 30 24)" style="font:400 12px Inter,sans-serif;fill:#56606A">better on the outcome →</text></svg><sc-for list="{{pts}}" as="p" hint-placeholder-count="4"><span style="position:absolute;left:{{p.x}}px;top:{{p.y}}px;width:{{p.s}}px;height:{{p.s}}px;margin:-6px 0 0 -6px;background:{{p.c}};transform:rotate(45deg)"></span><span class="mono" style="position:absolute;left:{{p.lx}}px;top:{{p.ly}}px;font-size:11.5px;font-weight:500;color:{{p.c}}">{{p.v}}</span></sc-for><span class="k" style="position:absolute;left:70px;top:40px;color:#121A20">Beyond what money can buy</span></div><aside style="width:360px;flex:none;display:flex;flex-direction:column;gap:18px"><div style="display:flex;flex-direction:column;gap:8px"><h1 style="margin:0;font:300 32px/1.1 Inter,sans-serif;letter-spacing:-.02em">Bedrock moves a little. You move a lot.</h1><p style="margin:0;font-size:15px;color:#37414A">The light line is the frontier a year ago. New Bedrock releases nudged it. Valdor's versions climbed past it, quarter after quarter.</p></div><div style="display:flex;flex-direction:column;gap:8px"><span class="k" style="color:#121A20">Scrub the year</span><div style="display:flex;gap:6px"><sc-for list="{{qs}}" as="q" hint-placeholder-count="4"><button class="chip" type="button" onClick="{{q.pick}}" aria-pressed="{{q.on}}" style="min-width:56px;justify-content:center;border:1px solid {{q.bd}};background:{{q.bg}};color:{{q.fg}}">{{q.label}}</button></sc-for></div></div><div style="display:flex;flex-direction:column;gap:8px"><span style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:14px;height:14px;flex:none;border-top:1.5px dashed #B4BEC5;height:0;margin-top:7px"></span>Bedrock frontier a year ago</span><span style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:14px;height:14px;flex:none;border-top:2px dashed #56606A;height:0;margin-top:7px"></span>Bedrock frontier in that quarter</span><span style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:14px;height:14px;flex:none;background:#121A20;transform:rotate(45deg) scale(.7)"></span>Valdor, version by version</span></div></aside></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.D = {
+ triage: { fr: [[100,140,210,310,430,510],[95,135,205,305,425,505],[92,132,202,302,422,502],[90,130,200,300,420,500]], ours: [[700,420,'v1'],[660,330,'v2'],[630,230,'v3'],[610,150,'v4']] },
+ audit: { fr: [[120,160,225,320,440,530],[115,155,220,315,435,525],[112,152,217,312,432,522],[110,150,215,310,430,520]], ours: [[640,410,'v1'],[600,300,'v2'],[560,200,'v3'],[520,132,'v4']] },
+ coding: { fr: [[90,130,190,280,390,480],[86,126,186,276,386,476],[82,122,182,272,382,472],[80,120,180,270,380,470]], ours: [[700,470,'v0'],[640,400,'v1'],[600,330,'v1.5'],[560,262,'v2']] },
+ intake: { fr: [[130,170,240,340,460,540],[126,166,236,336,456,536],[122,162,232,332,452,532],[120,160,230,330,450,530]], ours: [[820,470,'v1'],[780,360,'v2'],[750,270,'v2.5'],[720,200,'v3']] }
+}; this.xs = [60, 240, 420, 600, 780, 860]; this.state = { task: 'triage', q: 3 }; }
+  renderVals() {
+    const d = this.D[this.state.task], q = this.state.q;
+    const P = (fr) => 'M' + this.xs.map((x, i) => x + ' ' + fr[i]).join(' L ');
+    const seen = d.ours.slice(0, q + 1);
+    return {
+      oldFront: P(d.fr[0]), front: P(d.fr[q]),
+      trail: 'M' + seen.map((o) => o[0] + ' ' + o[1]).join(' L '),
+      pts: seen.map((o, i) => ({ x: o[0], y: o[1], v: o[2], lx: o[0] + 12, ly: o[1] - 9, s: i === seen.length - 1 ? 13 : 9, c: i === seen.length - 1 ? '#121A20' : '#56606A' })),
+      qs: ['Q1', 'Q2', 'Q3', 'Q4'].map((label, i) => ({ label, on: i === q ? 'true' : 'false', bd: i === q ? '#121A20' : '#DCE2E6', bg: i === q ? '#121A20' : '#FFFFFF', fg: i === q ? '#F2F5F7' : '#37414A', pick: () => this.setState({ q: i }) })),
+      tasks: [['triage','Triage'],['audit','Claim audit'],['coding','Coding'],['intake','Transport intake']].map(([id, short]) => ({ short, on: id === this.state.task ? 'true' : 'false', fg: id === this.state.task ? '#121A20' : '#56606A', bd: id === this.state.task ? '#121A20' : 'transparent', pick: () => this.setState({ task: id }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>
