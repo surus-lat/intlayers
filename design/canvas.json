@@ -9,7 +9,8 @@
       "title": "/triage · un vistazo",
       "w": 1440,
       "x": 318,
-      "y": -19
+      "y": -19,
+      "page": "base"
     },
     "Platform.dc.html": {
       "expand": "fill",
@@ -18,16 +19,54 @@
       "title": "Inside the Layer",
       "w": 1440,
       "x": 1838,
-      "y": -19
+      "y": -19,
+      "page": "base"
     },
     "Training.dc.html": {
       "expand": "fill",
       "h": 1440,
       "is_interactive": true,
-      "title": "Training Center",
+      "title": "Training Center (histórico)",
       "w": 1440,
       "x": 3358,
-      "y": -19
+      "y": -19,
+      "page": "base"
+    },
+    "TC-Territory.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Training Center · A · Territory",
+      "is_interactive": true,
+      "page": "tcA"
+    },
+    "TC-Organism.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Training Center · B · Organism",
+      "is_interactive": true,
+      "page": "tcB"
+    },
+    "TC-School.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Training Center · C · School",
+      "is_interactive": true,
+      "page": "tcC"
+    },
+    "TC-Lab.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Training Center · D · Lab",
+      "is_interactive": true,
+      "page": "tcD"
     }
   },
   "createdOnFiles": {
@@ -42,8 +81,33 @@
   "order": [
     "Main.dc.html",
     "Platform.dc.html",
-    "Training.dc.html"
+    "Training.dc.html",
+    "TC-Territory.dc.html",
+    "TC-Organism.dc.html",
+    "TC-School.dc.html",
+    "TC-Lab.dc.html"
   ],
-  "pages": [],
+  "pages": [
+    {
+      "id": "base",
+      "name": "Entrada · Inside the Layer"
+    },
+    {
+      "id": "tcA",
+      "name": "Training · A · Territory"
+    },
+    {
+      "id": "tcB",
+      "name": "Training · B · Organism"
+    },
+    {
+      "id": "tcC",
+      "name": "Training · C · School"
+    },
+    {
+      "id": "tcD",
+      "name": "Training · D · Lab"
+    }
+  ],
   "title": "IHSA · /triage fondo infinito"
 }
