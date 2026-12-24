@@ -1,597 +1,612 @@
 {
-  "v": 3,
-  "attachments": {},
-  "boards": {
-    "Impact-v1.dc.html": {
-      "h": 960,
-      "is_interactive": true,
-      "page": "impact",
-      "title": "Impact · v1 · Primera versión, dashboard completo",
-      "w": 1440,
-      "x": 0,
-      "y": 0
-    },
-    "Impact-v2.dc.html": {
-      "h": 900,
-      "is_interactive": true,
-      "page": "impact",
-      "title": "Impact · v2 · Números gigantes",
-      "w": 1440,
-      "x": 1600,
-      "y": 0
-    },
-    "Impact-v3.dc.html": {
-      "h": 900,
-      "is_interactive": true,
-      "page": "impact",
-      "title": "Impact · v3 · Números a la mitad",
-      "w": 1440,
-      "x": 3200,
-      "y": 0
-    },
-    "Impact-v4.dc.html": {
-      "h": 960,
-      "is_interactive": true,
-      "page": "impact",
-      "title": "Impact · v4 · Cajas vacías",
-      "w": 1440,
-      "x": 4800,
-      "y": 0
-    },
-    "Impact-v5.dc.html": {
-      "h": 960,
-      "is_interactive": true,
-      "page": "impact",
-      "title": "Impact · v5 · Cinco tarjetas separadas",
-      "w": 1440,
-      "x": 6400,
-      "y": 0
-    },
-    "Impact-v6.dc.html": {
-      "h": 960,
-      "is_interactive": true,
-      "page": "impact",
-      "title": "Impact · v6 · Sin la caja de abajo",
-      "w": 1440,
-      "x": 8000,
-      "y": 0
-    },
-    "Impact-v7.dc.html": {
-      "h": 960,
-      "is_interactive": true,
-      "page": "impact",
-      "title": "Impact · v7 · Tarjetas que abren cuatro cajas",
-      "w": 1440,
-      "x": 9600,
-      "y": 0
-    },
-    "Impact-v8.dc.html": {
-      "h": 960,
-      "is_interactive": true,
-      "page": "impact",
-      "title": "Impact · v8 · Detalle atrás, con velo y panel",
-      "w": 1440,
-      "x": 11200,
-      "y": 0
-    },
-    "Impact.dc.html": {
-      "h": 960,
-      "is_interactive": true,
-      "page": "impact",
-      "title": "Impact · v9 · Actual: un bloque por número",
-      "w": 1440,
-      "x": 12800,
-      "y": 0
-    },
-    "Main.dc.html": {
-      "expand": "fill",
-      "h": 1040,
-      "is_interactive": true,
-      "page": "base",
-      "title": "/triage · un vistazo",
-      "w": 1440,
-      "x": 318,
-      "y": -19
-    },
-    "OG-1-Horizonte.dc.html": {
-      "h": 630,
-      "page": "og",
-      "title": "OG 1 · Horizonte",
-      "w": 1200,
-      "x": 329,
-      "y": -37
-    },
-    "OG-2-Capas.dc.html": {
-      "h": 630,
-      "page": "og",
-      "title": "OG 2 · Capas abiertas",
-      "w": 1200,
-      "x": 1649,
-      "y": -37
-    },
-    "OG-3-Recorte.dc.html": {
-      "h": 630,
-      "page": "og",
-      "title": "OG 3 · Recorte gigante",
-      "w": 1200,
-      "x": 2969,
-      "y": -37
-    },
-    "OG-4-Infinito.dc.html": {
-      "h": 630,
-      "page": "og",
-      "title": "OG 4 · Infinito oscuro",
-      "w": 1200,
-      "x": 329,
-      "y": 753
-    },
-    "OG-5-Tarjeta.dc.html": {
-      "h": 630,
-      "page": "og",
-      "title": "OG 5 · Tarjeta",
-      "w": 1200,
-      "x": 1649,
-      "y": 753
-    },
-    "OG-6-Ruido.dc.html": {
-      "h": 630,
-      "page": "og",
-      "title": "OG 6 · Del ruido a la capa",
-      "w": 1200,
-      "x": 2969,
-      "y": 753
-    },
-    "Platform.dc.html": {
-      "expand": "fill",
-      "h": 1320,
-      "is_interactive": true,
-      "page": "base",
-      "title": "Inside the Layer",
-      "w": 1440,
-      "x": 1838,
-      "y": -19
-    },
-    "TC-Explore.dc.html": {
-      "h": 900,
-      "is_interactive": true,
-      "page": "tcE",
-      "title": "Training Center · E · Explore",
-      "w": 1440,
-      "x": 0,
-      "y": 0
-    },
-    "TC-F1-Overview.dc.html": {
-      "h": 900,
-      "is_interactive": true,
-      "page": "tcF1",
-      "title": "Training Center · F1 · Overview",
-      "w": 1440,
-      "x": 0,
-      "y": 0
-    },
-    "TC-F2-Trajectory.dc.html": {
-      "h": 900,
-      "is_interactive": true,
-      "page": "tcF2",
-      "title": "Training Center · F2 · Trajectory",
-      "w": 1440,
-      "x": 0,
-      "y": 0
-    },
-    "TC-F3-Contexts.dc.html": {
-      "h": 900,
-      "is_interactive": true,
-      "page": "tcF3",
-      "title": "Training Center · F3 · Contexts",
-      "w": 1440,
-      "x": 0,
-      "y": 0
-    },
-    "TC-F4-Training.dc.html": {
-      "h": 900,
-      "is_interactive": true,
-      "page": "tcF4",
-      "title": "Training Center · F4 · In training",
-      "w": 1440,
-      "x": 0,
-      "y": 0
-    },
-    "TC-G-Live.dc.html": {
-      "h": 900,
-      "is_interactive": true,
-      "page": "tcG",
-      "title": "Training Center · G · Live roster",
-      "w": 1440,
-      "x": 0,
-      "y": 0
-    },
-    "TC-Lab-v2.dc.html": {
-      "h": 900,
-      "is_interactive": true,
-      "page": "tcD2",
-      "title": "Training Center · D · Lab v2",
-      "w": 1440,
-      "x": 0,
-      "y": 0
-    },
-    "TC-Lab.dc.html": {
-      "h": 900,
-      "is_interactive": true,
-      "page": "tcD",
-      "title": "Training Center · D · Lab",
-      "w": 1440,
-      "x": 0,
-      "y": 0
-    },
-    "TC-Organism.dc.html": {
-      "h": 900,
-      "is_interactive": true,
-      "page": "tcB",
-      "title": "Training Center · B · Organism",
-      "w": 1440,
-      "x": 0,
-      "y": 0
-    },
-    "TC-School.dc.html": {
-      "h": 900,
-      "is_interactive": true,
-      "page": "tcC",
-      "title": "Training Center · C · School",
-      "w": 1440,
-      "x": 0,
-      "y": 0
-    },
-    "TC-Territory.dc.html": {
-      "h": 900,
-      "is_interactive": true,
-      "page": "tcA",
-      "title": "Training Center · A · Territory",
-      "w": 1440,
-      "x": 0,
-      "y": 0
-    },
-    "Training.dc.html": {
-      "expand": "fill",
-      "h": 1440,
-      "is_interactive": true,
-      "page": "base",
-      "title": "Training Center (histórico)",
-      "w": 1440,
-      "x": 3358,
-      "y": -19
-    },
-    "OG-7-Baldosa.dc.html": {
-      "x": 329,
-      "y": 1603,
-      "w": 1200,
-      "h": 630,
-      "title": "OG 7 · Una baldosa de la grilla",
-      "page": "og"
-    },
-    "OG-8-Llegada.dc.html": {
-      "x": 1649,
-      "y": 1603,
-      "w": 1200,
-      "h": 630,
-      "title": "OG 8 · La experiencia que llega",
-      "page": "og"
-    },
-    "OG-9-Noche.dc.html": {
-      "x": 2969,
-      "y": 1603,
-      "w": 1200,
-      "h": 630,
-      "title": "OG 9 · La baldosa, de noche",
-      "page": "og"
-    },
-    "OG-10-Adentro.dc.html": {
-      "x": 329,
-      "y": 2453,
-      "w": 1200,
-      "h": 630,
-      "title": "OG 10 · Prueba A · Estás adentro",
-      "page": "og"
-    },
-    "OG-11-Silencio.dc.html": {
-      "x": 1649,
-      "y": 2453,
-      "w": 1200,
-      "h": 630,
-      "title": "OG 11 · Prueba B · Silencio",
-      "page": "og"
-    },
-    "OG-12-Cuatro-en-una.dc.html": {
-      "x": 2969,
-      "y": 2453,
-      "w": 1200,
-      "h": 630,
-      "title": "OG 12 · Prueba C · Cuatro entran, una es tuya",
-      "page": "og"
-    },
-    "OG-Silencio-base.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1200,
-      "h": 630,
-      "title": "Silencio · base",
-      "page": "ogSilencio"
-    },
-    "OG-Seed-1-Entre-capas.dc.html": {
-      "x": 0,
-      "y": 850,
-      "w": 1200,
-      "h": 630,
-      "title": "Seed 1 · Entre capas",
-      "page": "ogSilencio"
-    },
-    "OG-Seed-2-Terrazas.dc.html": {
-      "x": 1320,
-      "y": 850,
-      "w": 1200,
-      "h": 630,
-      "title": "Seed 2 · Pisos infinitos",
-      "page": "ogSilencio"
-    },
-    "OG-Seed-3-Amanecer.dc.html": {
-      "x": 2640,
-      "y": 850,
-      "w": 1200,
-      "h": 630,
-      "title": "Seed 3 · Amanecer",
-      "page": "ogSilencio"
-    },
-    "OG-Seed-4-Noche.dc.html": {
-      "x": 3960,
-      "y": 850,
-      "w": 1200,
-      "h": 630,
-      "title": "Seed 4 · Noche",
-      "page": "ogSilencio"
-    },
-    "OG-Seed-5-Monolito.dc.html": {
-      "x": 0,
-      "y": 1640,
-      "w": 1200,
-      "h": 630,
-      "title": "Seed 5 · Monolito",
-      "page": "ogSilencio"
-    },
-    "OG-Seed-6-Remoto.dc.html": {
-      "x": 1320,
-      "y": 1640,
-      "w": 1200,
-      "h": 630,
-      "title": "Seed 6 · Remoto",
-      "page": "ogSilencio"
-    },
-    "OG-Seed-7-Puerta.dc.html": {
-      "x": 2640,
-      "y": 1640,
-      "w": 1200,
-      "h": 630,
-      "title": "Seed 7 · Puerta",
-      "page": "ogSilencio"
-    },
-    "OG-Seed-8-Cenital.dc.html": {
-      "x": 3960,
-      "y": 1640,
-      "w": 1200,
-      "h": 630,
-      "title": "Seed 8 · Desde arriba",
-      "page": "ogSilencio"
-    },
-    "OG-Puerta-noche.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1200,
-      "h": 630,
-      "title": "Puerta · Noche",
-      "page": "ogPuerta"
-    },
-    "OG-Puerta-penumbra.dc.html": {
-      "x": 0,
-      "y": 790,
-      "w": 1200,
-      "h": 630,
-      "title": "Puerta · Penumbra",
-      "page": "ogPuerta"
-    },
-    "OG-Puerta-post.dc.html": {
-      "x": 1320,
-      "y": 0,
-      "w": 1080,
-      "h": 1350,
-      "title": "Puerta · Post 4:5",
-      "page": "ogPuerta"
-    },
-    "OG-Puerta-clara.dc.html": {
-      "x": 0,
-      "y": 1580,
-      "w": 1200,
-      "h": 630,
-      "title": "Puerta · Clara (seed 7, nombre en mono)",
-      "page": "ogPuerta"
-    },
-    "P2D-Puerta.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1200,
-      "h": 630,
-      "title": "Puerta de color · original",
-      "page": "p2d"
-    },
-    "P2D-Puerta-sin-texto.dc.html": {
-      "x": 0,
-      "y": 790,
-      "w": 1200,
-      "h": 630,
-      "title": "Puerta de color · sin texto",
-      "page": "p2d"
-    },
-    "P2D-Monolito.dc.html": {
-      "x": 1320,
-      "y": 0,
-      "w": 1200,
-      "h": 630,
-      "title": "Puerta negra · original",
-      "page": "p2d"
-    },
-    "P2D-Monolito-sin-texto.dc.html": {
-      "x": 1320,
-      "y": 790,
-      "w": 1200,
-      "h": 630,
-      "title": "Puerta negra · sin texto",
-      "page": "p2d"
-    },
-    "Landing-Puerta.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1440,
-      "h": 900,
-      "title": "Landing · Puerta",
-      "page": "landing",
-      "is_interactive": true,
-      "expand": "fill"
-    }
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Impact-v1.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "page": "impact",
+   "title": "Impact · v1 · Primera versión, dashboard completo",
+   "w": 1440,
+   "x": 0,
+   "y": 0
   },
-  "createdOnFiles": {
-    "at": "2026-12-19T01:00:54Z",
-    "v": 1
+  "Impact-v2.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "page": "impact",
+   "title": "Impact · v2 · Números gigantes",
+   "w": 1440,
+   "x": 1600,
+   "y": 0
   },
-  "designSystems": [],
-  "launch": {
-    "view": "canvas"
+  "Impact-v3.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "page": "impact",
+   "title": "Impact · v3 · Números a la mitad",
+   "w": 1440,
+   "x": 3200,
+   "y": 0
   },
-  "notes": {},
-  "order": [
-    "Main.dc.html",
-    "Platform.dc.html",
-    "Training.dc.html",
-    "TC-Territory.dc.html",
-    "TC-Organism.dc.html",
-    "TC-School.dc.html",
-    "TC-Lab.dc.html",
-    "TC-Explore.dc.html",
-    "TC-F1-Overview.dc.html",
-    "TC-F2-Trajectory.dc.html",
-    "TC-F3-Contexts.dc.html",
-    "TC-F4-Training.dc.html",
-    "TC-G-Live.dc.html",
-    "TC-Lab-v2.dc.html",
-    "Impact.dc.html",
-    "Impact-v1.dc.html",
-    "Impact-v2.dc.html",
-    "Impact-v3.dc.html",
-    "Impact-v4.dc.html",
-    "Impact-v5.dc.html",
-    "Impact-v6.dc.html",
-    "Impact-v7.dc.html",
-    "Impact-v8.dc.html",
-    "OG-1-Horizonte.dc.html",
-    "OG-2-Capas.dc.html",
-    "OG-3-Recorte.dc.html",
-    "OG-4-Infinito.dc.html",
-    "OG-5-Tarjeta.dc.html",
-    "OG-6-Ruido.dc.html",
-    "OG-7-Baldosa.dc.html",
-    "OG-8-Llegada.dc.html",
-    "OG-9-Noche.dc.html",
-    "OG-10-Adentro.dc.html",
-    "OG-11-Silencio.dc.html",
-    "OG-12-Cuatro-en-una.dc.html",
-    "OG-Silencio-base.dc.html",
-    "OG-Seed-1-Entre-capas.dc.html",
-    "OG-Seed-2-Terrazas.dc.html",
-    "OG-Seed-3-Amanecer.dc.html",
-    "OG-Seed-4-Noche.dc.html",
-    "OG-Seed-5-Monolito.dc.html",
-    "OG-Seed-6-Remoto.dc.html",
-    "OG-Seed-7-Puerta.dc.html",
-    "OG-Seed-8-Cenital.dc.html",
-    "OG-Puerta-noche.dc.html",
-    "OG-Puerta-penumbra.dc.html",
-    "OG-Puerta-post.dc.html",
-    "OG-Puerta-clara.dc.html",
-    "P2D-Puerta.dc.html",
-    "P2D-Puerta-sin-texto.dc.html",
-    "P2D-Monolito.dc.html",
-    "P2D-Monolito-sin-texto.dc.html",
-    "Landing-Puerta.dc.html"
-  ],
-  "pages": [
-    {
-      "id": "base",
-      "name": "Entrada · Inside the Layer"
-    },
-    {
-      "id": "tcA",
-      "name": "Training · A · Territory"
-    },
-    {
-      "id": "tcB",
-      "name": "Training · B · Organism"
-    },
-    {
-      "id": "tcC",
-      "name": "Training · C · School"
-    },
-    {
-      "id": "tcD",
-      "name": "Training · D · Lab"
-    },
-    {
-      "id": "tcD2",
-      "name": "Training · D · Lab v2"
-    },
-    {
-      "id": "tcE",
-      "name": "Training · E · Explore"
-    },
-    {
-      "id": "tcF1",
-      "name": "Training · F1 · Overview (idea guardada)"
-    },
-    {
-      "id": "tcF2",
-      "name": "Training · F2 · Trajectory"
-    },
-    {
-      "id": "tcF3",
-      "name": "Training · F3 · Contexts"
-    },
-    {
-      "id": "tcF4",
-      "name": "Training · F4 · In training"
-    },
-    {
-      "id": "tcG",
-      "name": "Training · G · Live roster"
-    },
-    {
-      "id": "impact",
-      "name": "Impact & outcomes"
-    },
-    {
-      "id": "og",
-      "name": "OG image · ideas"
-    },
-    {
-      "id": "ogSilencio",
-      "name": "OG image · Silencio"
-    },
-    {
-      "id": "ogPuerta",
-      "name": "OG image · Puerta"
-    },
-    {
-      "id": "p2d",
-      "name": "Puertas 2D"
-    },
-    {
-      "id": "landing",
-      "name": "Landing · Puerta"
-    }
-  ],
-  "title": "IHSA · /triage fondo infinito"
+  "Impact-v4.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "page": "impact",
+   "title": "Impact · v4 · Cajas vacías",
+   "w": 1440,
+   "x": 4800,
+   "y": 0
+  },
+  "Impact-v5.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "page": "impact",
+   "title": "Impact · v5 · Cinco tarjetas separadas",
+   "w": 1440,
+   "x": 6400,
+   "y": 0
+  },
+  "Impact-v6.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "page": "impact",
+   "title": "Impact · v6 · Sin la caja de abajo",
+   "w": 1440,
+   "x": 8000,
+   "y": 0
+  },
+  "Impact-v7.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "page": "impact",
+   "title": "Impact · v7 · Tarjetas que abren cuatro cajas",
+   "w": 1440,
+   "x": 9600,
+   "y": 0
+  },
+  "Impact-v8.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "page": "impact",
+   "title": "Impact · v8 · Detalle atrás, con velo y panel",
+   "w": 1440,
+   "x": 11200,
+   "y": 0
+  },
+  "Impact.dc.html": {
+   "h": 960,
+   "is_interactive": true,
+   "page": "impact",
+   "title": "Impact · v9 · Actual: un bloque por número",
+   "w": 1440,
+   "x": 12800,
+   "y": 0
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 1040,
+   "is_interactive": true,
+   "page": "base",
+   "title": "/triage · un vistazo",
+   "w": 1440,
+   "x": 318,
+   "y": -19
+  },
+  "OG-1-Horizonte.dc.html": {
+   "h": 630,
+   "page": "og",
+   "title": "OG 1 · Horizonte",
+   "w": 1200,
+   "x": 329,
+   "y": -37
+  },
+  "OG-2-Capas.dc.html": {
+   "h": 630,
+   "page": "og",
+   "title": "OG 2 · Capas abiertas",
+   "w": 1200,
+   "x": 1649,
+   "y": -37
+  },
+  "OG-3-Recorte.dc.html": {
+   "h": 630,
+   "page": "og",
+   "title": "OG 3 · Recorte gigante",
+   "w": 1200,
+   "x": 2969,
+   "y": -37
+  },
+  "OG-4-Infinito.dc.html": {
+   "h": 630,
+   "page": "og",
+   "title": "OG 4 · Infinito oscuro",
+   "w": 1200,
+   "x": 329,
+   "y": 753
+  },
+  "OG-5-Tarjeta.dc.html": {
+   "h": 630,
+   "page": "og",
+   "title": "OG 5 · Tarjeta",
+   "w": 1200,
+   "x": 1649,
+   "y": 753
+  },
+  "OG-6-Ruido.dc.html": {
+   "h": 630,
+   "page": "og",
+   "title": "OG 6 · Del ruido a la capa",
+   "w": 1200,
+   "x": 2969,
+   "y": 753
+  },
+  "Platform.dc.html": {
+   "expand": "fill",
+   "h": 1320,
+   "is_interactive": true,
+   "page": "base",
+   "title": "Inside the Layer",
+   "w": 1440,
+   "x": 1838,
+   "y": -19
+  },
+  "TC-Explore.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "page": "tcE",
+   "title": "Training Center · E · Explore",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "TC-F1-Overview.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "page": "tcF1",
+   "title": "Training Center · F1 · Overview",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "TC-F2-Trajectory.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "page": "tcF2",
+   "title": "Training Center · F2 · Trajectory",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "TC-F3-Contexts.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "page": "tcF3",
+   "title": "Training Center · F3 · Contexts",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "TC-F4-Training.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "page": "tcF4",
+   "title": "Training Center · F4 · In training",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "TC-G-Live.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "page": "tcG",
+   "title": "Training Center · G · Live roster",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "TC-Lab-v2.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "page": "tcD2",
+   "title": "Training Center · D · Lab v2",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "TC-Lab.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "page": "tcD",
+   "title": "Training Center · D · Lab",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "TC-Organism.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "page": "tcB",
+   "title": "Training Center · B · Organism",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "TC-School.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "page": "tcC",
+   "title": "Training Center · C · School",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "TC-Territory.dc.html": {
+   "h": 900,
+   "is_interactive": true,
+   "page": "tcA",
+   "title": "Training Center · A · Territory",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Training.dc.html": {
+   "expand": "fill",
+   "h": 1440,
+   "is_interactive": true,
+   "page": "base",
+   "title": "Training Center (histórico)",
+   "w": 1440,
+   "x": 3358,
+   "y": -19
+  },
+  "OG-7-Baldosa.dc.html": {
+   "x": 329,
+   "y": 1603,
+   "w": 1200,
+   "h": 630,
+   "title": "OG 7 · Una baldosa de la grilla",
+   "page": "og"
+  },
+  "OG-8-Llegada.dc.html": {
+   "x": 1649,
+   "y": 1603,
+   "w": 1200,
+   "h": 630,
+   "title": "OG 8 · La experiencia que llega",
+   "page": "og"
+  },
+  "OG-9-Noche.dc.html": {
+   "x": 2969,
+   "y": 1603,
+   "w": 1200,
+   "h": 630,
+   "title": "OG 9 · La baldosa, de noche",
+   "page": "og"
+  },
+  "OG-10-Adentro.dc.html": {
+   "x": 329,
+   "y": 2453,
+   "w": 1200,
+   "h": 630,
+   "title": "OG 10 · Prueba A · Estás adentro",
+   "page": "og"
+  },
+  "OG-11-Silencio.dc.html": {
+   "x": 1649,
+   "y": 2453,
+   "w": 1200,
+   "h": 630,
+   "title": "OG 11 · Prueba B · Silencio",
+   "page": "og"
+  },
+  "OG-12-Cuatro-en-una.dc.html": {
+   "x": 2969,
+   "y": 2453,
+   "w": 1200,
+   "h": 630,
+   "title": "OG 12 · Prueba C · Cuatro entran, una es tuya",
+   "page": "og"
+  },
+  "OG-Silencio-base.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 630,
+   "title": "Silencio · base",
+   "page": "ogSilencio"
+  },
+  "OG-Seed-1-Entre-capas.dc.html": {
+   "x": 0,
+   "y": 850,
+   "w": 1200,
+   "h": 630,
+   "title": "Seed 1 · Entre capas",
+   "page": "ogSilencio"
+  },
+  "OG-Seed-2-Terrazas.dc.html": {
+   "x": 1320,
+   "y": 850,
+   "w": 1200,
+   "h": 630,
+   "title": "Seed 2 · Pisos infinitos",
+   "page": "ogSilencio"
+  },
+  "OG-Seed-3-Amanecer.dc.html": {
+   "x": 2640,
+   "y": 850,
+   "w": 1200,
+   "h": 630,
+   "title": "Seed 3 · Amanecer",
+   "page": "ogSilencio"
+  },
+  "OG-Seed-4-Noche.dc.html": {
+   "x": 3960,
+   "y": 850,
+   "w": 1200,
+   "h": 630,
+   "title": "Seed 4 · Noche",
+   "page": "ogSilencio"
+  },
+  "OG-Seed-5-Monolito.dc.html": {
+   "x": 0,
+   "y": 1640,
+   "w": 1200,
+   "h": 630,
+   "title": "Seed 5 · Monolito",
+   "page": "ogSilencio"
+  },
+  "OG-Seed-6-Remoto.dc.html": {
+   "x": 1320,
+   "y": 1640,
+   "w": 1200,
+   "h": 630,
+   "title": "Seed 6 · Remoto",
+   "page": "ogSilencio"
+  },
+  "OG-Seed-7-Puerta.dc.html": {
+   "x": 2640,
+   "y": 1640,
+   "w": 1200,
+   "h": 630,
+   "title": "Seed 7 · Puerta",
+   "page": "ogSilencio"
+  },
+  "OG-Seed-8-Cenital.dc.html": {
+   "x": 3960,
+   "y": 1640,
+   "w": 1200,
+   "h": 630,
+   "title": "Seed 8 · Desde arriba",
+   "page": "ogSilencio"
+  },
+  "OG-Puerta-noche.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 630,
+   "title": "Puerta · Noche",
+   "page": "ogPuerta"
+  },
+  "OG-Puerta-penumbra.dc.html": {
+   "x": 0,
+   "y": 790,
+   "w": 1200,
+   "h": 630,
+   "title": "Puerta · Penumbra",
+   "page": "ogPuerta"
+  },
+  "OG-Puerta-post.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 1080,
+   "h": 1350,
+   "title": "Puerta · Post 4:5",
+   "page": "ogPuerta"
+  },
+  "OG-Puerta-clara.dc.html": {
+   "x": 0,
+   "y": 1580,
+   "w": 1200,
+   "h": 630,
+   "title": "Puerta · Clara (seed 7, nombre en mono)",
+   "page": "ogPuerta"
+  },
+  "P2D-Puerta.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 630,
+   "title": "Puerta de color · original",
+   "page": "p2d"
+  },
+  "P2D-Puerta-sin-texto.dc.html": {
+   "x": 0,
+   "y": 790,
+   "w": 1200,
+   "h": 630,
+   "title": "Puerta de color · sin texto",
+   "page": "p2d"
+  },
+  "P2D-Monolito.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 1200,
+   "h": 630,
+   "title": "Puerta negra · original",
+   "page": "p2d"
+  },
+  "P2D-Monolito-sin-texto.dc.html": {
+   "x": 1320,
+   "y": 790,
+   "w": 1200,
+   "h": 630,
+   "title": "Puerta negra · sin texto",
+   "page": "p2d"
+  },
+  "Landing-Puerta.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Landing · Puerta",
+   "page": "landing",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Landing-Puerta-Noche.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Landing · Puerta de noche",
+   "page": "landingNoche",
+   "is_interactive": true,
+   "expand": "fill"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-19T01:00:54Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "notes": {},
+ "order": [
+  "Main.dc.html",
+  "Platform.dc.html",
+  "Training.dc.html",
+  "TC-Territory.dc.html",
+  "TC-Organism.dc.html",
+  "TC-School.dc.html",
+  "TC-Lab.dc.html",
+  "TC-Explore.dc.html",
+  "TC-F1-Overview.dc.html",
+  "TC-F2-Trajectory.dc.html",
+  "TC-F3-Contexts.dc.html",
+  "TC-F4-Training.dc.html",
+  "TC-G-Live.dc.html",
+  "TC-Lab-v2.dc.html",
+  "Impact.dc.html",
+  "Impact-v1.dc.html",
+  "Impact-v2.dc.html",
+  "Impact-v3.dc.html",
+  "Impact-v4.dc.html",
+  "Impact-v5.dc.html",
+  "Impact-v6.dc.html",
+  "Impact-v7.dc.html",
+  "Impact-v8.dc.html",
+  "OG-1-Horizonte.dc.html",
+  "OG-2-Capas.dc.html",
+  "OG-3-Recorte.dc.html",
+  "OG-4-Infinito.dc.html",
+  "OG-5-Tarjeta.dc.html",
+  "OG-6-Ruido.dc.html",
+  "OG-7-Baldosa.dc.html",
+  "OG-8-Llegada.dc.html",
+  "OG-9-Noche.dc.html",
+  "OG-10-Adentro.dc.html",
+  "OG-11-Silencio.dc.html",
+  "OG-12-Cuatro-en-una.dc.html",
+  "OG-Silencio-base.dc.html",
+  "OG-Seed-1-Entre-capas.dc.html",
+  "OG-Seed-2-Terrazas.dc.html",
+  "OG-Seed-3-Amanecer.dc.html",
+  "OG-Seed-4-Noche.dc.html",
+  "OG-Seed-5-Monolito.dc.html",
+  "OG-Seed-6-Remoto.dc.html",
+  "OG-Seed-7-Puerta.dc.html",
+  "OG-Seed-8-Cenital.dc.html",
+  "OG-Puerta-noche.dc.html",
+  "OG-Puerta-penumbra.dc.html",
+  "OG-Puerta-post.dc.html",
+  "OG-Puerta-clara.dc.html",
+  "P2D-Puerta.dc.html",
+  "P2D-Puerta-sin-texto.dc.html",
+  "P2D-Monolito.dc.html",
+  "P2D-Monolito-sin-texto.dc.html",
+  "Landing-Puerta.dc.html",
+  "Landing-Puerta-Noche.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "base",
+   "name": "Entrada · Inside the Layer"
+  },
+  {
+   "id": "tcA",
+   "name": "Training · A · Territory"
+  },
+  {
+   "id": "tcB",
+   "name": "Training · B · Organism"
+  },
+  {
+   "id": "tcC",
+   "name": "Training · C · School"
+  },
+  {
+   "id": "tcD",
+   "name": "Training · D · Lab"
+  },
+  {
+   "id": "tcD2",
+   "name": "Training · D · Lab v2"
+  },
+  {
+   "id": "tcE",
+   "name": "Training · E · Explore"
+  },
+  {
+   "id": "tcF1",
+   "name": "Training · F1 · Overview (idea guardada)"
+  },
+  {
+   "id": "tcF2",
+   "name": "Training · F2 · Trajectory"
+  },
+  {
+   "id": "tcF3",
+   "name": "Training · F3 · Contexts"
+  },
+  {
+   "id": "tcF4",
+   "name": "Training · F4 · In training"
+  },
+  {
+   "id": "tcG",
+   "name": "Training · G · Live roster"
+  },
+  {
+   "id": "impact",
+   "name": "Impact & outcomes"
+  },
+  {
+   "id": "og",
+   "name": "OG image · ideas"
+  },
+  {
+   "id": "ogSilencio",
+   "name": "OG image · Silencio"
+  },
+  {
+   "id": "ogPuerta",
+   "name": "OG image · Puerta"
+  },
+  {
+   "id": "p2d",
+   "name": "Puertas 2D"
+  },
+  {
+   "id": "landing",
+   "name": "Landing · Puerta"
+  },
+  {
+   "id": "landingNoche",
+   "name": "Landing · Puerta de noche"
+  }
+ ],
+ "title": "IHSA · /triage fondo infinito"
 }
