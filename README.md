@@ -1,24 +1,30 @@
-# Intelligence Layers
+# Intelligence Layers · by SURUS
 
-Página de Intelligence Layers (by SURUS): el pipeline hacia /triage como ejemplo de una Station, sobre un fondo de grilla en fuga infinita.
+Diseño de la experiencia web de Intelligence Layers. Las páginas son artboards de Claude Design (`.dc.html`).
 
-## Contenido
+## `site/` · el sitio web
 
-- `design/Main.dc.html`: la puerta de entrada (fuente del artboard de Claude Design, formato `.dc.html`).
-- `design/Platform.dc.html`: Inside the Layer: la plataforma por dentro, una consola demo de una empresa ficticia (Valdor Group) operando sobre su Layer.
-- `design/Training.dc.html`: Training Center (versión histórica), donde se construye la inteligencia propia: benchmarks por outcome de negocio contra modelos de Amazon Bedrock, head to head, de dónde sale la ventaja y las decisiones del C-level. Se abre y se edita desde el canvas de diseño. No corre solo en un navegador, porque necesita el runtime del canvas.
-- Diseño en vivo: https://claude.ai/artifact/LTEENyDoWYcYfYgU4mJhSG
+Las páginas elegidas, en el orden en que se recorren:
 
-- `design/TC-*.dc.html`: cuatro direcciones nuevas para el Training Center, una por página del canvas: A · Territory, B · Organism, C · School, D · Lab.
+| Página | Archivo | Qué es |
+|---|---|---|
+| 1 · Entrada | `site/01-entrada.dc.html` | La puerta de entrada: el diagrama 2D sobre un fondo de grilla que sigue hasta el infinito, con el copy esencial de Intelligence Layers. |
+| 2 · Inside the Layer | `site/02-inside-the-layer.dc.html` | Estar adentro de la plataforma, con una empresa ficticia (Valdor Group): el Layer vivo, la operación en curso, la inteligencia acumulada y diseñar una Station. |
+| 3 · Training Center | `site/03-training-center.dc.html` | Dominio Medical, una tarea por vez. Pestaña **Plot**: cada modelo contra la frontera de Amazon Bedrock. Pestaña **Live**: los modelos que están entrenando, evaluando o haciendo inferencia. |
+| 4 · Impact & outcomes | `site/04-impact.dc.html` | Cinco números protagonistas: trabajo hecho → valor − costo = neto · retorno. Cada uno abre un solo bloque de detalle, en segundo plano. |
 
-- `design/TC-Lab.dc.html`: dirección D elegida, con selector de tareas (dominio Medical fijo).
-- `design/TC-Explore.dc.html`: exploración en abanico (E).
-- `design/TC-F*.dc.html`: segunda iteración a partir de la D: F1 Overview, F2 Trajectory, F3 Contexts, F4 In training.
-- `design/TC-G-Live.dc.html`: lista viva de solo lectura (entrenando, evaluando, en producción), a escala Intelligence Layers.
-- `design/TC-Lab-v2.dc.html`: **Training Center actual.** La D con una pestaña Plot / Live; Live muestra, en el lugar del gráfico, los modelos de la tarea elegida que están entrenando, evaluando o haciendo inferencia.
-- `design/Impact.dc.html`: Impact & outcomes. Cinco tarjetas (trabajo hecho → valor − costo = neto · retorno). Cada una de las cuatro primeras abre un solo bloque de detalle, colgado de su tarjeta, con la única señal que se gana el lugar; el resto queda vacío.
-- `design/IDEAS.md`: ideas guardadas (dónde querés estar en la frontera).
+## `experiments/` · exploraciones
 
-## Estado
+Todo lo que se probó y no quedó en el sitio, guardado como histórico.
 
-En diseño. El panel flotante de ajustes (velocidad del fondo, cuadraditos de color, mostrar u ocultar Stations, reset) es una herramienta de exploración y se saca cuando se fijen los valores.
+- `experiments/training-center/`
+  - `Training.dc.html`: primer Training Center (histórico).
+  - `TC-Territory`, `TC-Organism`, `TC-School`, `TC-Lab`: las direcciones A, B, C y D. La D es la base del Training Center del sitio.
+  - `TC-Explore`: abanico de partículas (E).
+  - `TC-F1-Overview`, `TC-F2-Trajectory`, `TC-F3-Contexts`, `TC-F4-Training`: segunda iteración a partir de la D.
+  - `TC-G-Live`: lista viva de solo lectura, a escala chica.
+- `experiments/impact/`: versiones v1 a v8 de Impact, de la primera (dashboard completo) a la del detalle con velo y panel.
+- `experiments/IDEAS.md`: ideas guardadas para retomar.
+- `experiments/canvas.json`: índice del canvas de Claude Design donde viven todas las páginas.
+
+La rama `inside-the-layer-v1` conserva la primera versión aprobada de Inside the Layer.
