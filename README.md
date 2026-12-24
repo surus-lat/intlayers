@@ -24,6 +24,8 @@ Todo lo que se probó y no quedó en el sitio, guardado como histórico.
   - `TC-F1-Overview`, `TC-F2-Trajectory`, `TC-F3-Contexts`, `TC-F4-Training`: segunda iteración a partir de la D.
   - `TC-G-Live`: lista viva de solo lectura, a escala chica.
 - `experiments/impact/`: versiones v1 a v8 de Impact, de la primera (dashboard completo) a la del detalle con velo y panel.
+- `experiments/landing-puerta/`: landing de la puerta de color, sin texto. La puerta es un botón; falta conectarla a su destino.
+- `experiments/og-image/`: ideas para la imagen de preview y los posteos (OG 1 a 12, seeds de Silencio, puertas 3D y puertas 2D).
 - `experiments/IDEAS.md`: ideas guardadas para retomar.
 - `experiments/canvas.json`: índice del canvas de Claude Design donde viven todas las páginas.
 
