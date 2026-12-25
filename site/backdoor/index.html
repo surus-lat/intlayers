@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>backdoor · Intelligence Layers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="One intelligence layer your company owns. Redesign operations around AI; every operation builds proprietary intelligence.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Intelligence Layers">
+<meta property="og:description" content="One intelligence layer your company owns. Redesign operations around AI; every operation builds proprietary intelligence.">
+<meta property="og:url" content="https://intelligencelayers.ai/backdoor">
+<meta property="og:image" content="https://intelligencelayers.ai/backdoor/assets/og.png">
+<meta property="og:image:width" content="790">
+<meta property="og:image:height" content="480">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Intelligence Layers">
+<meta name="twitter:description" content="One intelligence layer your company owns. Redesign operations around AI; every operation builds proprietary intelligence.">
+<meta name="twitter:image" content="https://intelligencelayers.ai/backdoor/assets/og.png">
+<style>
+:root{--ink:#121A20;--bg:#FAFBFC;--acc:#96C5EB}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,system-ui,sans-serif}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.sheet{position:relative;width:min(900px,94vw)}
+.sheet img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.door-halo{position:absolute;left:49.5%;top:51%;width:74%;height:170%;margin:-85% 0 0 -37%;border-radius:50%;background:radial-gradient(closest-side,rgba(150,197,235,.45),rgba(150,197,235,0));filter:blur(16px);pointer-events:none;opacity:.28;animation:door-call 3.2s cubic-bezier(.45,0,.55,1) infinite alternate;z-index:0}
+@keyframes door-call{from{opacity:.16;transform:scale(.97)}to{opacity:.5;transform:scale(1.06)}}
+.door{position:absolute;left:2.8%;top:37.1%;width:93.5%;height:28.1%;border-radius:2px;cursor:pointer;text-decoration:none;z-index:1;transition:background 200ms cubic-bezier(.23,1,.32,1)}
+.door:hover{background:rgba(150,197,235,.10)}
+.door:active{background:rgba(150,197,235,.16)}
+.door:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){
+.door-halo{animation:none;opacity:.34;transform:none}
+.door{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="sheet">
+<img src="./assets/og.png" alt="Intelligence Layers" width="790" height="480">
+<div class="door-halo" aria-hidden="true"></div>
+<a class="door" href="/02-inside-the-layer.dc" aria-label="Entrar a la segunda pantalla"></a>
+</div>
+</div>
+</body>
+</html>
